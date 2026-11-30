@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Совет Города — онлайн-игра</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Golos+Text:wght@400;600&display=swap">
+<style>
+:root{--bg:#EEF1EE;--sf:#fff;--ink:#12303A;--mu:#51666D;--ln:#CBD6D4;--tl:#1B6A7A;--am:#E8962A;--gr:#2F7D4F;--rd:#B84A36;--hero:#12303A;--oh:#EAF2F1;--bb:#1B6A7A;--bi:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1D22;--sf:#16292F;--ink:#E6EFEE;--mu:#9BB0B4;--ln:#2A4249;--tl:#5FB3C4;--am:#F2A33A;--gr:#5DBB84;--rd:#E07B65;--hero:#0A161A;--bb:#5FB3C4;--bi:#0A161A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1D22;--sf:#16292F;--ink:#E6EFEE;--mu:#9BB0B4;--ln:#2A4249;--tl:#5FB3C4;--am:#F2A33A;--gr:#5DBB84;--rd:#E07B65;--hero:#0A161A;--bb:#5FB3C4;--bi:#0A161A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Golos Text",system-ui,"Segoe UI",Arial,sans-serif}
+h1,h2,h3{font-family:Unbounded,"Arial Black",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(1.7rem,4.6vw,2.9rem);font-weight:700}h2{font-size:clamp(1.3rem,3vw,1.8rem)}h3{font-size:1.05rem}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--tl)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--ln)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.bar{max-width:1080px;margin:auto;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center}
+.logo{font:700 1.05rem Unbounded,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:.2rem .3rem}
+nav a{padding:.35rem .7rem;border-radius:99px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a[aria-current=page]{background:var(--ink);color:var(--bg)}
+nav a:hover{background:var(--ln)}nav a[aria-current=page]:hover{background:var(--ink)}
+main{max-width:1080px;margin:auto;padding:1.5rem 1rem 3rem}
+.btn{display:inline-block;border:0;border-radius:10px;padding:.75rem 1.2rem;font:600 1rem "Golos Text",sans-serif;background:var(--bb);color:var(--bi);cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--am);outline-offset:2px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:center;padding:1rem 0 2rem}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.panel{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:1.2rem}
+.sit{background:var(--hero);color:var(--oh);border-radius:14px;padding:1.3rem}
+.sit .tp{color:var(--am);font-weight:600;font-size:.95rem}
+.sit h3{font-size:1.15rem;line-height:1.4;font-family:"Golos Text",sans-serif;font-weight:600}
+.opts{display:grid;gap:.6rem;margin-top:.8rem}
+.opt{text-align:left;border:2px solid #3b5a63;background:transparent;color:var(--oh);border-radius:10px;padding:.7rem .9rem;font:600 1rem "Golos Text",sans-serif;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--am)}
+.opt.on{border-color:var(--am);background:#ffffff14}
+.res{margin-top:.9rem;font-size:.95rem}
+.res .btn{margin-top:.6rem;background:var(--am);color:#12303A}
+.mt{display:grid;gap:.45rem;margin:0 0 1rem}
+.mr{display:grid;grid-template-columns:9.6rem 1fr 6.6rem;gap:.6rem;align-items:center;font-size:.92rem}
+.mb{height:10px;border-radius:9px;background:var(--ln);overflow:hidden}
+.mb i{display:block;height:100%;background:var(--tl);transition:width .5s}
+.mr b{text-align:right}
+.sit .mb{background:#ffffff26}.sit .mb i{background:var(--am)}
+.dl{font-size:.8rem;margin-left:.3rem}.dl.p{color:var(--gr)}.dl.n{color:var(--rd)}
+.sit .dl.p{color:#8fe0ad}.sit .dl.n{color:#ff9d88}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem;margin:1rem 0 2rem}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin:1rem 0 2rem}
+.steps li{counter-increment:s;background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:1rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--tl);color:var(--bi);font:700 .95rem Unbounded,sans-serif;margin-bottom:.6rem}
+.tc{padding:.9rem 1rem;border-left:5px solid var(--tl);background:var(--sf);border-radius:0 10px 10px 0}
+.tc b{display:block}.tc span{color:var(--mu);font-size:.93rem}
+.rw{display:grid;grid-template-columns:9rem 1fr;gap:.8rem;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--ln)}
+.sg{display:flex;height:22px;border-radius:7px;overflow:hidden;font-size:.78rem;font-weight:600;color:#fff}
+.sg i{display:block;font-style:normal;padding:0 .5rem;line-height:22px;white-space:nowrap;overflow:hidden}
+.sg .a{background:var(--tl)}.sg .b{background:#6a7f87}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .sg .a,:root:not([data-theme="light"]) .sg .b{color:#0A161A}}
+.lg{font-size:.85rem;color:var(--mu);margin-top:.2rem}
+.note{color:var(--mu);font-size:.9rem}
+label.ck{display:flex;gap:.6rem;align-items:flex-start;margin:1rem 0;cursor:pointer}
+label.ck input{width:1.3rem;height:1.3rem;margin-top:.2rem}
+select{font:inherit;padding:.5rem;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+footer{max-width:1080px;margin:auto;padding:1.5rem 1rem 2rem;border-top:1px solid var(--ln);color:var(--mu);font-size:.9rem}
+[hidden]{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.rw{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.mb i{transition:none}}
+
+.scene{border-radius:12px;overflow:hidden;margin-bottom:.8rem;position:relative;background:#E9F1EE}
+.scene svg{display:block;width:100%;height:auto}
+.talk{display:flex;gap:.8rem;align-items:flex-end;margin:-1.4rem .6rem 0;position:relative}
+.talk svg{flex:0 0 auto;width:92px}
+.bub{background:var(--sf);color:var(--ink);border-radius:14px 14px 14px 2px;padding:.7rem .9rem;box-shadow:0 2px 0 var(--ln)}
+.bub small{color:var(--mu);display:block}
+.opts{grid-template-columns:1fr 1fr}
+.opt{display:flex;flex-direction:column;align-items:center;gap:.3rem;text-align:center;padding:.8rem}
+.opt em{font-size:2.4rem;font-style:normal;line-height:1}
+.news{margin-top:.8rem;padding:.6rem .8rem;background:#F4EFD8;color:#2b2b2b;border-radius:6px;font-family:Unbounded,serif;font-size:.82rem}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin:1rem 0}
+.fl label{display:grid;gap:.3rem;font-weight:600;font-size:.95rem}
+input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
+.map{border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
+.map svg{display:block;width:100%;height:auto}
+.rg{cursor:pointer}.rg:focus-visible .gd,.rg:hover .gd{stroke:#F2A33A;stroke-width:5}.cs{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%;pointer-events:none}.rg:hover .cs,.rg:focus-visible .cs{transform:scale(1.08)}.rt{pointer-events:none}
+.mb i.lo{background:var(--rd)}.sit .mb i.lo{background:#ff7a5f}.mr b{white-space:nowrap}.bad{border-left:5px solid var(--rd);padding-left:.8rem}
+@media(max-width:520px){.mr{grid-template-columns:7.4rem 1fr 5.4rem;font-size:.8rem;gap:.4rem}}
+.rt{font:600 14px "Golos Text",sans-serif;fill:#12303A;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home">Совет Города</a>
+<nav aria-label="Разделы"><a href="#home">Главная</a><a href="#play">Играть</a><a href="#gov">Для государства</a><a href="#data">Данные и защита</a><a href="#about">О проекте</a></nav></div></header>
+<main>
+<section data-v="home">
+<div class="hero"><div><h1>Управляйте регионами. Удержите баланс</h1>
+<p>«Совет Города» — онлайн-игра, в которой вы управляете регионами страны. Бюджет, инфраструктура, экология и общество: удержите все шкалы выше нуля, иначе совет будет распущен.</p>
+<div class="cta"><a class="btn" href="#play">Играть</a></div></div>
+<div class="scene" id="hero-art"></div></div>
+<h2>Как это работает</h2>
+<ol class="steps"><li><b>Регистрация.</b> Пара коротких вопросов о вас перед стартом.</li><li><b>Карта.</b> Выберите город: у каждого свои ситуации.</li><li><b>Решения.</b> В каждой ситуации два варианта, и у каждого своя цена.</li><li><b>Баланс.</b> Следите за шкалами: если любая упадёт до нуля, вы проиграете.</li></ol>
+<h2>Четыре города — четыре характера</h2><div class="grid" id="topics"></div>
+</section>
+
+<section data-v="play" hidden>
+<h2>Играть</h2>
+<div id="reg" class="panel" hidden><h3>Регистрация</h3>
+<p>Данные нужны, чтобы делить игроков на условные группы. Имя, телефон и адрес не спрашиваем.</p>
+<div class="fl"><label>Возраст<input type="number" id="age" min="14" max="99" placeholder="От 14 лет"></label>
+<label>Пол<select id="gen"><option value="">Выберите</option><option>Мужской</option><option>Женский</option></select></label>
+<label>Место работы или учёбы<select id="wrk"><option value="">Выберите</option></select></label></div>
+<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на использование обезличенных данных</span></label>
+<p class="note" id="regerr"></p><button class="btn" id="start">Перейти к карте</button></div>
+<div id="map" hidden><p class="note">Выберите город. Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn alt" id="edit">Изменить мои данные</button></div></div>
+<div id="game" hidden><div class="sit" id="game-card"></div></div>
+<div id="final" class="panel" hidden></div>
+</section>
+
+<section data-v="gov" hidden>
+<h2>Для государства</h2>
+<p>Игроки просто играют, а вы видите, как жители выбирают между конкретными решениями: в целом и по группам, составленным из данных регистрации.</p>
+<div class="panel"><h3>Статистика в целом</h3>
+<p class="note">Данные иллюстративные, к ним добавляются ответы, сыгранные в этом браузере. Реальные результаты появятся после пилота.</p>
+<div id="dash"></div></div>
+<div class="panel" style="margin-top:1rem"><h3>Статистика по группам</h3>
+<div class="ctl"><label>Группировать по <select id="gby"><option value="a">Возрасту</option><option value="g">Полу</option><option value="w">Месту работы или учёбы</option></select></label>
+<label>Вопрос <select id="gq"></select></label></div>
+<div id="gdash"></div><p class="note" id="live"></p></div>
+<h2 style="margin-top:2rem">Что можно заказать</h2>
+<div class="grid"><div class="tc"><b>Внедрение платформы</b><span>Адаптация игры под ваши регионы. Ориентир: 1 200 000 ₽.</span></div><div class="tc"><b>Лицензия и поддержка</b><span>Работа платформы и защита данных. Ориентир: 600 000 ₽ в год.</span></div><div class="tc"><b>Аналитические отчёты</b><span>Исследования по вашему вопросу. Ориентир: 250 000 ₽.</span></div><div class="tc"><b>Пакеты сценариев</b><span>Новые ситуации под ваши задачи. Ориентир: 150 000 ₽.</span></div></div>
+<p class="note">Цены — наши допущения для расчёта проекта. Контракты заключаются через госзакупки (44-ФЗ).</p>
+</section>
+
+<section data-v="data" hidden>
+<h2>Данные и защита</h2>
+<p>Опрос ненавязчивый, но не тайный: игрок не чувствует давления анкеты, а правила использования данных открыто описаны в соглашении.</p>
+<div class="grid"><div class="tc"><b>Обезличивание</b><span>Не собираем ФИО, телефоны и адреса. Возраст, пол и тип места работы или учёбы нужны только для групп.</span></div><div class="tc"><b>Соглашение</b><span>Перед игрой вы видите, как используются данные, и подтверждаете согласие.</span></div><div class="tc"><b>Агрегирование</b><span>Заказчик видит группы игроков, а не отдельных людей.</span></div><div class="tc"><b>Закон</b><span>Работа с данными по 152-ФЗ, хранение на серверах в России.</span></div></div>
+<h3>Что записывается</h3><p>Регион, ситуация, выбранный вариант, возрастная группа, пол, тип места работы или учёбы. Больше ничего.</p>
+<button class="btn alt" id="clear">Удалить мои данные в этом браузере</button> <span class="note" id="cleared"></span>
+</section>
+
+<section data-v="about" hidden>
+<h2>О проекте</h2>
+<div class="grid"><div class="tc"><b>Баранов Алексей</b><span>Автор проекта, группа ИТМ-24</span></div><div class="tc"><b>Ефанов Никита</b><span>Автор проекта, группа ИТМ-24</span></div><div class="tc"><b>Бондаренко Т.С.</b><span>Куратор проекта</span></div></div>
+<p>Мы создаём онлайн-игру и предлагаем её государству как способ узнавать реальные предпочтения жителей.</p>
+</section>
+</main>
+<footer>«Совет Города» — учебный проект, группа ИТМ-24.</footer>
+<script>
+var M=5;
+var R=[
+{n:"Посёлок «Зелёный Бор»",d:"Небольшое поселение: двор, школа, дороги и тарифы.",k:1.2,x:125,y:255,q:[
+{t:"Благоустройство",q:"Свободный участок у остановки. Что построить?",e:["🌳","🏬"],o:[["Парк",[-1,0,3,2]],["Торговый центр",[3,1,-2,-1]]],m:"Что важнее: экология или доходы города"},
+{t:"ЖКХ",q:"Сети изношены. Что делаем?",e:["💰","⏳"],o:[["Повысить тарифы и отремонтировать",[3,2,0,-3]],["Отложить ремонт",[1,-2,0,1]]],m:"Готовность платить больше ради качества"},
+{t:"Образование",q:"Детей стало больше, школа тесная.",e:["🏫","🔧"],o:[["Новая школа",[-3,2,0,3]],["Ремонт существующей",[-1,1,0,1]]],m:"Новое строительство или обновление имеющегося"},
+{t:"Дороги",q:"К посёлку ведёт разбитая дорога.",e:["🛣️","🚧"],o:[["Новый асфальт целиком",[-3,3,-1,1]],["Подсыпать щебнем",[1,1,-1,-1]]],m:"Капитальное решение или быстрое и дешёвое"},
+{t:"Медицина",q:"Фельдшерский пункт закрывается.",e:["🚑","💳"],o:[["Выездная бригада",[-2,0,0,2]],["Платная клиника по договору",[2,1,0,-3]]],m:"Бесплатная помощь или платная, но рядом"},
+{t:"Туризм",q:"Лес привлекает туристов.",e:["🏕️","🏨"],o:[["Эко-тропы",[-1,0,3,1]],["База отдыха у озера",[3,1,-3,0]]],m:"Природный туризм или коммерческий"}]},
+{n:"Речной город",d:"Средний город с рекой: транспорт, больницы и досуг.",k:1.15,x:295,y:120,q:[
+{t:"Транспорт",q:"Бюджет на дороги ограничен. На что его потратить?",e:["🚌","🚗"],o:[["Полосы для автобусов",[-1,2,1,1]],["Больше парковок",[2,1,-2,-1]]],m:"Общественный транспорт или личный автомобиль"},
+{t:"Здравоохранение",q:"Как организовать медицинскую помощь?",e:["🏥","🏙️"],o:[["Поликлиника в каждом районе",[-3,1,0,3]],["Один крупный центр",[-1,3,0,-2]]],m:"Доступность рядом или качество в одном месте"},
+{t:"Культура и досуг",q:"Есть деньги на один объект.",e:["🏟️","🎨"],o:[["Стадион",[-3,1,0,2]],["Молодёжный центр",[-2,0,0,3]]],m:"Массовые события или места для молодёжи"},
+{t:"Набережная",q:"Набережная в аварийном состоянии.",e:["🏞️","🏬"],o:[["Парк-променад",[-3,1,2,2]],["Кафе и торговые ряды",[3,0,-2,-1]]],m:"Общественное пространство или коммерция"},
+{t:"Паводок",q:"Весной река грозит разливом.",e:["🧱","🌱"],o:[["Построить дамбу",[-3,3,-1,0]],["Расчистить пойму и переселить жителей",[-2,-1,3,-1]]],m:"Инженерная защита или природные решения"},
+{t:"Мост",q:"Старый мост перегружен.",e:["🌉","🚲"],o:[["Платный автомобильный мост",[3,2,-1,-3]],["Пешеходно-велосипедный мост",[-3,1,2,1]]],m:"Автомобили или пешеходы"}]},
+{n:"Индустриальный край",d:"Заводы и порты: экология, безопасность, рабочие места.",k:1.2,x:470,y:270,q:[
+{t:"Экология",q:"Край не справляется с мусором.",e:["🔥","♻️"],o:[["Мусоросжигающий завод",[-1,2,-3,0]],["Раздельный сбор",[-2,0,3,1]]],m:"Технологичное решение или изменение привычек"},
+{t:"Безопасность",q:"Жители просят сделать улицы безопаснее.",e:["📹","👮"],o:[["Больше камер",[-1,2,0,-3]],["Больше патрулей",[-3,0,0,2]]],m:"Безопасность или приватность"},
+{t:"Рабочие места",q:"Инвестор готов вложить деньги.",e:["🏭","💻"],o:[["Крупный завод",[4,1,-4,1]],["Технопарк малых компаний",[-1,2,0,2]]],m:"Крупное производство или малый бизнес"},
+{t:"Порт",q:"Порт хочет расшириться.",e:["⚓","🌊"],o:[["Разрешить расширение",[4,2,-3,-2]],["Отказать и развивать набережную",[-2,0,2,2]]],m:"Грузы или комфорт жителей"},
+{t:"Выбросы",q:"Завод превышает нормы выбросов.",e:["🚫","🔧"],o:[["Ввести штрафы",[3,-1,1,-3]],["Субсидировать фильтры",[-3,1,3,0]]],m:"Наказание или поддержка бизнеса"},
+{t:"Кадры",q:"Заводам не хватает специалистов.",e:["🎓","🤖"],o:[["Колледж при заводе",[-2,1,0,3]],["Автоматизация цехов",[3,2,0,-3]]],m:"Обучение людей или автоматизация"}]},
+{n:"Столичный округ",d:"Мегаполис: жильё, цифровые услуги, личный транспорт.",k:1.3,x:525,y:100,q:[
+{t:"Жильё",q:"Нужно жильё для новых жителей.",e:["🏢","🏡"],o:[["Высотные кварталы",[2,2,-2,-2]],["Малоэтажная застройка",[-2,0,1,2]]],m:"Плотность застройки или комфорт"},
+{t:"Цифровые услуги",q:"Как получать госуслуги?",e:["📱","🏛️"],o:[["Всё онлайн",[2,3,0,-2]],["Сохранить очные офисы",[-2,0,0,3]]],m:"Цифровизация или личный контакт"},
+{t:"Магистраль",q:"Что сделать с главной магистралью?",e:["🚴","🛣️"],o:[["Велодорожки",[-2,0,2,2]],["Расширить дорогу",[-3,3,-1,0]]],m:"Велосипед или автомобиль"},
+{t:"Метро",q:"Пробки парализуют центр.",e:["🚇","🚖"],o:[["Новая ветка метро",[-4,4,1,1]],["Платный въезд в центр",[4,0,1,-3]]],m:"Инвестиции в транспорт или плата за въезд"},
+{t:"Старый квартал",q:"Застройщик хочет снести старый квартал.",e:["🏗️","🏛️"],o:[["Разрешить снос",[4,1,-1,-3]],["Сохранить квартал",[-3,0,1,3]]],m:"Развитие или сохранение наследия"},
+{t:"Форум",q:"Столица может принять международный форум.",e:["🎤","🌳"],o:[["Принять форум",[3,2,-1,-2]],["Отказаться и вложить в парки",[-3,0,3,1]]],m:"Престиж или повседневная жизнь"}]}];
+
+var EM=["💰","🏗️","🌿","👥"],SC=["Бюджет","Инфраструктура","Экология","Социум"],AG=["14–17","18–24","25–39","40–59","60+"],GG=["Мужской","Женский"],
+WG=["Школа","Колледж","Вуз","Государственный сектор","Частная компания","Самозанятый","Не работаю и не учусь"];
+var AQ=[];R.forEach(function(r,ri){r.q.forEach(function(q,j){q.id=ri+"."+j;q.r=ri;AQ.push(q)})});
+var $=function(s){return document.querySelector(s)},sc,P=null,sel=0,rq=[],cur=0,picks=[],done=[];
+function ld(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch(e){return f}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function hs(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;return h}
+function band(a){return a<18?AG[0]:a<25?AG[1]:a<40?AG[2]:a<60?AG[3]:AG[4]}
+var B=[[10,50,70],[70,40,100],[120,60,60],[190,45,90],[245,55,120],[310,40,75],[360,60,95],[430,45,65],[485,55,105],[550,60,80]];
+function sky(adv){var s='<svg viewBox="0 0 640 150" role="img" aria-label="Городской пейзаж"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C873"/><stop offset="1" stop-color="#E9F1EE"/></linearGradient></defs><rect width="640" height="150" fill="url(#g)"/><circle cx="560" cy="38" r="24" fill="#FFF3C9"/>';
+B.forEach(function(b,i){s+='<rect x="'+b[0]+'" y="'+(150-b[2])+'" width="'+b[1]+'" height="'+b[2]+'" fill="'+(i%2?"#1B6A7A":"#12303A")+'"/>';for(var y=150-b[2]+10;y<135;y+=22)s+='<rect x="'+(b[0]+8)+'" y="'+y+'" width="8" height="10" fill="#F2A33A"/><rect x="'+(b[0]+b[1]-16)+'" y="'+y+'" width="8" height="10" fill="#F2A33A"/>'});
+return s+'</svg>'}
+function av(k){var S=["#12303A","#7A3B2E","#3E4A6B","#2F5D43"],T=["#C8533F","#F2A33A","#5FB3C4","#B84A36"],K=["#F1C9A5","#D9A57B","#B98560","#F4D3B8"],H=["#2b2b2b","#6b4a2b","#8a8a8a","#3a2a1d"];k=k%4;
+return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="12" y="70" width="76" height="50" rx="14" fill="'+S[k]+'"/><path d="M50 72l-9 14 9 22 9-22z" fill="#fff"/><path d="M50 86l-4 5 4 17 4-17z" fill="'+T[k]+'"/><circle cx="50" cy="42" r="26" fill="'+K[k]+'"/><path d="M24 38a26 24 0 0 1 52 0c-10-9-42-9-52 0z" fill="'+H[k]+'"/><circle cx="41" cy="46" r="3" fill="#12303A"/><circle cx="59" cy="46" r="3" fill="#12303A"/><path d="M42 58q8 6 16 0" stroke="#12303A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
+function meters(d){return '<div class="mt">'+SC.map(function(n,i){var x=d&&d[i]?'<span class="dl '+(d[i]>0?'p':'n')+'">'+(d[i]>0?'+':'−')+Math.abs(d[i])+' '+EM[i]+'</span>':'';return '<div class="mr"><span>'+EM[i]+' '+n+'</span><div class="mb"><i'+(sc[i]<25?' class="lo"':'')+' style="width:'+sc[i]+'%"></i></div><b>'+sc[i]+x+'</b></div>'}).join('')+'</div>'}
+function card(){var q=rq[cur],el=$("#game-card"),r=R[sel];
+el.innerHTML='<div class="scene">'+sky()+'<div class="talk" style="margin-top:-2.6rem">'+av(sel+cur)+'<div class="bub"><small>Советник · '+q.t+' · вопрос '+(cur+1)+' из '+rq.length+'</small>'+q.q+'</div></div></div>'+meters()+'<div class="opts">'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'"><em>'+q.e[k]+'</em>'+o[0]+'</button>'}).join('')+'</div><div class="res"></div>';
+el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k,fx=q.o[k][1].map(function(v){return Math.round(v*M*r.k)});
+el.querySelectorAll(".opt").forEach(function(x){x.disabled=true});b.classList.add("on");
+sc=sc.map(function(v,j){return Math.max(0,Math.min(100,v+fx[j]))});el.querySelector(".mt").outerHTML=meters(fx);
+var a=ld("sg_a",[]);a.push({q:q.id,o:k,a:P.a,g:P.g,w:P.w});sv("sg_a",a);picks.push([q,k]);
+var dead=sc.some(function(v){return v<=0}),s=el.querySelector(".res");s.innerHTML='<div class="news">Вестник «'+r.n+'»: власти выбрали «'+q.o[k][0]+'» — горожане обсуждают решение</div>';
+var nb=document.createElement("button");nb.className="btn";nb.textContent=dead?"Что случилось?":cur<rq.length-1?"Следующий вопрос":"Итоги региона";nb.onclick=function(){cur++;(!dead&&cur<rq.length)?card():fin(dead)};s.appendChild(nb)}})}
+function fin(lost){$("#game").hidden=true;var f=$("#final");f.hidden=false;if(!lost&&done.indexOf(sel)<0)done.push(sel);sv("sg_d",done);
+var z=sc.map(function(v,i){return v<=0?EM[i]+' '+SC[i]:null}).filter(Boolean),low=sc.map(function(v,i){return v>0&&v<35?SC[i]:null}).filter(Boolean);
+var msg=lost?'<div class="bad"><b>Совет распущен.</b> Шкала «'+z.join(', ')+'» упала до нуля. Один перекос тянет за собой весь регион: попробуйте распределить решения ровнее.</div>':'<p>'+(low.length?'Регион удержан, но просела шкала: '+low.join(", ")+'. Так выглядит цена компромиссов.':'Регион удержан, все шкалы в безопасной зоне. Но каждое решение чем-то пожертвовало.')+'</p>';
+f.innerHTML='<h3>'+(lost?'Игра окончена: ':'Победа: ')+R[sel].n+'</h3><div class="sit">'+meters()+'</div>'+msg+'<h3>Что вы решили</h3>'+picks.map(function(p){return '<div class="rw"><b>'+p[0].t+': '+p[0].o[p[1]][0]+'</b><span>'+p[0].m+'</span></div>'}).join('')+'<p style="margin-top:1rem">'+(lost?'<button class="btn" id="again">Попробовать снова</button> ':'')+'<button class="'+(lost?'btn alt':'btn')+'" id="tomap">Вернуться на карту</button></p>';
+$("#tomap").onclick=showMap;if(lost)$("#again").onclick=start}
+function start(){var r=R[sel];sc=[50,50,50,50];rq=r.q.slice().sort(function(){return Math.random()-.5});cur=0;picks=[];$("#map").hidden=true;$("#final").hidden=true;$("#game").hidden=false;card()}
+function info(){var r=R[sel];$("#rinfo").innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><button class="btn" id="enter">Войти в регион</button>';$("#enter").onclick=start}
+function ec(x,y,w,h,f,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(a||'')+'/>'}
+function hse(x,y,w,h,c,r){return ec(x,y,w,h,c)+'<path d="M'+(x-3)+' '+y+'l'+(w/2+3)+' -11 '+(w/2+3)+' 11z" fill="'+r+'"/>'+ec(x+w/2-2.5,y+h/2-2,5,5,"#FFE9A8")}
+function pine(x,y,z){return '<path d="M'+x+' '+(y-z*2)+'l'+z*.7+' '+z*2+'h'+(-z*1.4)+'z" fill="#2F7D4F"/>'+ec(x-1.5,y,3,4,"#6B4A2B")}
+function bld(x,y,w,h,c){var t=ec(x,y,w,h,c);for(var j=y+5;j<y+h-5;j+=9)for(var i=x+4;i<x+w-4;i+=8)t+=ec(i,j,4,5,"#FFE9A8");return t}
+var CITY=[function(){return pine(14,64,8)+pine(26,70,10)+pine(100,64,9)+pine(110,70,8)+hse(38,50,20,16,"#F1E3C4","#B84A36")+hse(66,46,24,20,"#E9D5A8","#9E3F2E")+'<circle cx="62" cy="64" r="6" fill="#4C9B64"/>'},
+function(){return bld(18,36,18,32,"#5B7C99")+bld(40,26,20,42,"#1B6A7A")+bld(64,38,18,30,"#7FA3B8")+hse(88,52,18,14,"#F1E3C4","#B84A36")+'<path d="M10 64Q34 57 60 66T110 63Q108 77 60 80Q12 77 10 64z" fill="#6FB6CC"/><path d="M46 67Q60 54 74 67" stroke="#12303A" stroke-width="3" fill="none"/>'},
+function(){return ec(16,40,52,28,"#8C5A4B")+'<path d="M16 40l11-10v10l11-10v10l11-10v10l11-10v10z" fill="#7A4A3C"/>'+ec(72,22,8,46,"#4A4A4A")+ec(86,30,7,38,"#5A5A5A")+'<circle cx="77" cy="15" r="6" fill="#ddd"/><circle cx="85" cy="8" r="5" fill="#eee"/><circle cx="90" cy="22" r="5" fill="#ddd"/>'+ec(98,48,14,20,"#C8533F")+ec(24,50,6,6,"#FFE9A8")+ec(40,50,6,6,"#FFE9A8")+ec(54,50,6,6,"#FFE9A8")},
+function(){return bld(12,44,18,26,"#5B7C99")+bld(34,22,22,48,"#3E5C7A")+bld(60,34,18,36,"#7FA3B8")+bld(82,28,22,42,"#4A6A88")+ec(44,8,2,14,"#12303A")+'<path d="M40 22l5-14 5 14z" fill="#12303A"/>'}],
+GR=["#8CC08A","#9FCDB8","#CDBBA0","#B7C4D1"];
+function showMap(){["#reg","#game","#final"].forEach(function(s){$(s).hidden=true});$("#map").hidden=false;
+var s='<svg viewBox="0 0 640 400" role="group" aria-label="Карта регионов"><rect width="640" height="400" fill="#CFE8B8"/><path d="M0 300L190 322 230 400H0z" fill="#BFDDA6"/><path d="M380 0L640 0 640 150 520 190z" fill="#BFDDA6"/><path d="M250 190L400 170 420 250 270 270z" fill="#D8EBC2"/><path d="M0 60L120 20 150 110 20 150z" fill="#D8EBC2"/><ellipse cx="80" cy="60" rx="58" ry="26" fill="#9CC9D6"/><ellipse cx="580" cy="350" rx="50" ry="22" fill="#9CC9D6"/><ellipse cx="330" cy="370" rx="130" ry="30" fill="#BFDDA6"/>';
+for(var i=0;i<30;i++)s+='<circle cx="'+((i*97+40)%640)+'" cy="'+((i*53+30)%400)+'" r="'+(5+i%3*2)+'" fill="#7FB57A" opacity=".7"/>';
+R.forEach(function(r,i){s+='<g class="rg" tabindex="0" role="button" aria-label="'+r.n+(done.indexOf(i)>=0?', пройден':'')+'" data-i="'+i+'"><rect x="'+(r.x-64)+'" y="'+(r.y-42)+'" width="128" height="112" fill="transparent"/><g transform="translate('+(r.x-60)+' '+(r.y-50)+')"><g class="cs"><ellipse class="gd" cx="60" cy="68" rx="62" ry="17" fill="'+GR[i]+'" stroke="#fff" stroke-width="3"/>'+CITY[i]()+(done.indexOf(i)>=0?'<circle cx="108" cy="22" r="11" fill="#2F7D4F" stroke="#fff" stroke-width="3"/><text x="108" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✓</text>':'')+'</g></g><text class="rt" x="'+r.x+'" y="'+(r.y+54)+'" text-anchor="middle">'+r.n+'</text></g>'});
+$("#mapsvg").innerHTML=s+'</svg>';
+document.querySelectorAll(".rg").forEach(function(g){var pick=function(){sel=+g.dataset.i;info()};g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});info()}
+function enter(){P=ld("sg_p",null);if(P){showMap()}else{["#map","#game","#final"].forEach(function(s){$(s).hidden=true});$("#reg").hidden=false}}
+$("#start").onclick=function(){var a=+$("#age").value,g=$("#gen").value,w=$("#wrk").value,e=$("#regerr");
+if(!(a>=14&&a<=99)){e.textContent="Укажите возраст от 14 до 99 лет. Для игроков младше 14 нужно согласие родителей.";return}
+if(!g||!w){e.textContent="Выберите пол и место работы или учёбы.";return}
+if(!$("#agree").checked){e.textContent="Подтвердите согласие на использование обезличенных данных.";return}
+e.textContent="";P={a:band(a),g:g,w:w};sv("sg_p",P);showMap()};
+$("#edit").onclick=function(){try{localStorage.removeItem("sg_p")}catch(e){}P=null;enter()};
+function bar(p,l){return '<div class="sg" role="img" aria-label="'+l[0]+' '+p+'%, '+l[1]+' '+(100-p)+'%"><i class="a" style="width:'+p+'%">'+p+'%</i><i class="b" style="width:'+(100-p)+'%">'+(100-p)+'%</i></div>'}
+function pc(q,f,n0,off){var a=ld("sg_a",[]).filter(function(x){return x.q===q.id&&(!f||f(x))}),la=a.filter(function(x){return x.o===0}).length,sd=Math.max(10,Math.min(90,30+hs(q.id)%40+off));return[Math.round((sd/100*n0+la)/(n0+a.length)*100),a.length]}
+function dash(){$("#dash").innerHTML=AQ.map(function(q){var p=pc(q,null,40,0)[0];return '<div class="rw"><b>'+R[q.r].n+' · '+q.t+'</b><div>'+bar(p,[q.o[0][0],q.o[1][0]])+'<div class="lg">'+q.o[0][0]+' / '+q.o[1][0]+'</div></div></div>'}).join("");
+var n=ld("sg_a",[]).length;$("#live").textContent="Ваших ответов в этом браузере: "+n+". Группы — условные данные плюс ваши ответы."}
+function gdash(){var by=$("#gby").value,q=AQ[+$("#gq").value],L=by==="a"?AG:by==="g"?GG:WG;
+$("#gdash").innerHTML=L.map(function(g){var r=pc(q,function(x){return x[by]===g},12,(hs(g+q.id)%21)-10);return '<div class="rw"><b>'+g+'</b><div>'+bar(r[0],[q.o[0][0],q.o[1][0]])+'<div class="lg">'+q.o[0][0]+' / '+q.o[1][0]+' · ваших ответов: '+r[1]+'</div></div></div>'}).join("")}
+function route(){var h=(location.hash||"#home").slice(1);if(!document.querySelector('[data-v="'+h+'"]'))h="home";
+document.querySelectorAll("[data-v]").forEach(function(s){s.hidden=s.dataset.v!==h});
+document.querySelectorAll("nav a").forEach(function(a){a.removeAttribute("aria-current");if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page")});
+if(h==="gov"){dash();gdash()}if(h==="play")enter();window.scrollTo(0,0)}
+$("#wrk").innerHTML+=WG.map(function(w){return '<option>'+w+'</option>'}).join("");
+$("#gq").innerHTML=AQ.map(function(q,i){return '<option value="'+i+'">'+R[q.r].n+' · '+q.t+'</option>'}).join("");
+$("#gby").onchange=$("#gq").onchange=gdash;
+$("#clear").onclick=function(){["sg_a","sg_p","sg_d"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});P=null;done=[];$("#cleared").textContent="Данные удалены."};
+done=ld("sg_d",[]);
+$("#hero-art").innerHTML=sky()+'<div class="talk" style="margin-top:-2.6rem;justify-content:center">'+av(0)+av(1)+av(2)+'</div>';
+$("#topics").innerHTML=R.map(function(r){return '<div class="tc"><b>'+r.n+'</b><span>'+r.d+'</span></div>'}).join("");
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
