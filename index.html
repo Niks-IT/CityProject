@@ -88,7 +88,7 @@ footer{max-width:1080px;margin:auto;padding:1.5rem 1rem 2rem;border-top:1px soli
 input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid var(--ln);background:var(--sf);color:var(--ink)}
 .map{border-radius:14px;overflow:hidden;border:1px solid var(--ln)}
 .map svg{display:block;width:100%;height:auto}
-.rg{cursor:pointer}.rg:focus-visible .gd,.rg:hover .gd{stroke:#F2A33A;stroke-width:5}.cs{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%;pointer-events:none}.rg:hover .cs,.rg:focus-visible .cs{transform:scale(1.08)}.rt{pointer-events:none}
+.rg{cursor:pointer}.rg:focus-visible .gd,.rg.on .gd,.rg:hover .gd{stroke:#F2A33A;stroke-width:5}.cs{transition:transform .2s;transform-box:fill-box;transform-origin:50% 100%;pointer-events:none}.rg.on .cs,.rg:hover .cs,.rg:focus-visible .cs{transform:scale(1.08)}.rt{pointer-events:none}
 .mb i.lo{background:var(--rd)}.sit .mb i.lo{background:#ff7a5f}.mr b{white-space:nowrap}.bad{border-left:5px solid var(--rd);padding-left:.8rem}
 @media(max-width:520px){.mr{grid-template-columns:7.4rem 1fr 5.4rem;font-size:.8rem;gap:.4rem}}
 .rt{font:600 14px "Golos Text",sans-serif;fill:#12303A;paint-order:stroke;stroke:#fff;stroke-width:4px}
@@ -132,7 +132,7 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 <label>Место работы или учёбы<select id="wrk"><option value="">Выберите</option></select></label></div>
 <label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на использование обезличенных данных</span></label>
 <p class="note" id="regerr"></p><button class="btn" id="start">Перейти к карте</button></div>
-<div id="map" hidden><p class="note">Выберите город. Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn alt" id="edit">Изменить мои данные</button></div></div>
+<div id="map" hidden><p class="note">Нажмите на город, чтобы увидеть описание, и ещё раз, чтобы войти. Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn alt" id="edit">Изменить мои данные</button></div></div>
 <div id="game" hidden><div class="sit" id="game-card"></div></div>
 <div id="final" class="panel" hidden></div>
 </section>
@@ -229,7 +229,9 @@ var msg=lost?'<div class="bad"><b>Совет распущен.</b> Шкала «
 f.innerHTML='<h3>'+(lost?'Игра окончена: ':'Победа: ')+R[sel].n+'</h3><div class="sit">'+meters()+'</div>'+msg+'<h3>Что вы решили</h3>'+picks.map(function(p){return '<div class="rw"><b>'+p[0].t+': '+p[0].o[p[1]][0]+'</b><span>'+p[0].m+'</span></div>'}).join('')+'<p style="margin-top:1rem">'+(lost?'<button class="btn" id="again">Попробовать снова</button> ':'')+'<button class="'+(lost?'btn alt':'btn')+'" id="tomap">Вернуться на карту</button></p>';
 $("#tomap").onclick=showMap;if(lost)$("#again").onclick=start}
 function start(){var r=R[sel];sc=[50,50,50,50];rq=r.q.slice().sort(function(){return Math.random()-.5});cur=0;picks=[];$("#map").hidden=true;$("#final").hidden=true;$("#game").hidden=false;card()}
-function info(){var r=R[sel];$("#rinfo").innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><button class="btn" id="enter">Войти в регион</button>';$("#enter").onclick=start}
+var picked=false;
+function info(){var el=$("#rinfo");if(!picked){el.innerHTML='<h3>Выберите город</h3><p>Нажмите на город на карте, чтобы прочитать о нём. Нажмите ещё раз, чтобы войти.</p>';return}
+var r=R[sel];el.innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><p class="note"><b>Нажмите на город ещё раз, чтобы войти.</b></p>'}
 function ec(x,y,w,h,f,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(a||'')+'/>'}
 function hse(x,y,w,h,c,r){return ec(x,y,w,h,c)+'<path d="M'+(x-3)+' '+y+'l'+(w/2+3)+' -11 '+(w/2+3)+' 11z" fill="'+r+'"/>'+ec(x+w/2-2.5,y+h/2-2,5,5,"#FFE9A8")}
 function pine(x,y,z){return '<path d="M'+x+' '+(y-z*2)+'l'+z*.7+' '+z*2+'h'+(-z*1.4)+'z" fill="#2F7D4F"/>'+ec(x-1.5,y,3,4,"#6B4A2B")}
@@ -239,12 +241,12 @@ function(){return bld(18,36,18,32,"#5B7C99")+bld(40,26,20,42,"#1B6A7A")+bld(64,3
 function(){return ec(16,40,52,28,"#8C5A4B")+'<path d="M16 40l11-10v10l11-10v10l11-10v10l11-10v10z" fill="#7A4A3C"/>'+ec(72,22,8,46,"#4A4A4A")+ec(86,30,7,38,"#5A5A5A")+'<circle cx="77" cy="15" r="6" fill="#ddd"/><circle cx="85" cy="8" r="5" fill="#eee"/><circle cx="90" cy="22" r="5" fill="#ddd"/>'+ec(98,48,14,20,"#C8533F")+ec(24,50,6,6,"#FFE9A8")+ec(40,50,6,6,"#FFE9A8")+ec(54,50,6,6,"#FFE9A8")},
 function(){return bld(12,44,18,26,"#5B7C99")+bld(34,22,22,48,"#3E5C7A")+bld(60,34,18,36,"#7FA3B8")+bld(82,28,22,42,"#4A6A88")+ec(44,8,2,14,"#12303A")+'<path d="M40 22l5-14 5 14z" fill="#12303A"/>'}],
 GR=["#8CC08A","#9FCDB8","#CDBBA0","#B7C4D1"];
-function showMap(){["#reg","#game","#final"].forEach(function(s){$(s).hidden=true});$("#map").hidden=false;
+function showMap(){picked=false;["#reg","#game","#final"].forEach(function(s){$(s).hidden=true});$("#map").hidden=false;
 var s='<svg viewBox="0 0 640 400" role="group" aria-label="Карта регионов"><rect width="640" height="400" fill="#CFE8B8"/><path d="M0 300L190 322 230 400H0z" fill="#BFDDA6"/><path d="M380 0L640 0 640 150 520 190z" fill="#BFDDA6"/><path d="M250 190L400 170 420 250 270 270z" fill="#D8EBC2"/><path d="M0 60L120 20 150 110 20 150z" fill="#D8EBC2"/><ellipse cx="80" cy="60" rx="58" ry="26" fill="#9CC9D6"/><ellipse cx="580" cy="350" rx="50" ry="22" fill="#9CC9D6"/><ellipse cx="330" cy="370" rx="130" ry="30" fill="#BFDDA6"/>';
 for(var i=0;i<30;i++)s+='<circle cx="'+((i*97+40)%640)+'" cy="'+((i*53+30)%400)+'" r="'+(5+i%3*2)+'" fill="#7FB57A" opacity=".7"/>';
 R.forEach(function(r,i){s+='<g class="rg" tabindex="0" role="button" aria-label="'+r.n+(done.indexOf(i)>=0?', пройден':'')+'" data-i="'+i+'"><rect x="'+(r.x-64)+'" y="'+(r.y-42)+'" width="128" height="112" fill="transparent"/><g transform="translate('+(r.x-60)+' '+(r.y-50)+')"><g class="cs"><ellipse class="gd" cx="60" cy="68" rx="62" ry="17" fill="'+GR[i]+'" stroke="#fff" stroke-width="3"/>'+CITY[i]()+(done.indexOf(i)>=0?'<circle cx="108" cy="22" r="11" fill="#2F7D4F" stroke="#fff" stroke-width="3"/><text x="108" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✓</text>':'')+'</g></g><text class="rt" x="'+r.x+'" y="'+(r.y+54)+'" text-anchor="middle">'+r.n+'</text></g>'});
 $("#mapsvg").innerHTML=s+'</svg>';
-document.querySelectorAll(".rg").forEach(function(g){var pick=function(){sel=+g.dataset.i;info()};g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});info()}
+document.querySelectorAll(".rg").forEach(function(g){var pick=function(){var i=+g.dataset.i;if(picked&&sel===i){start();return}sel=i;picked=true;document.querySelectorAll(".rg").forEach(function(x){x.classList.toggle("on",x===g)});info()};g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});info()}
 function sky(i){return i>=0?scn(i):sky0()}
 var SKY=[["#BFE3F2","#EAF5DC"],["#F7D9A8","#E9F1EE"],["#D9B98F","#C9C6BC"],["#4F6F8F","#F7C873"]];
 function scn(i){var s='<svg viewBox="0 0 640 150" role="img" aria-label="Пейзаж: '+R[i].n+'"><defs><linearGradient id="sk'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+SKY[i][0]+'"/><stop offset="1" stop-color="'+SKY[i][1]+'"/></linearGradient></defs>'+ec(0,0,640,150,"url(#sk"+i+")"),x,k,h;
