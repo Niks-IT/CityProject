@@ -148,12 +148,14 @@ input[type=number],input[type=text]{font:inherit;padding:.5rem;border-radius:8px
 @keyframes ring{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media(prefers-reduced-motion:reduce){.sun,.cl,.pn,.tw,.boat,.wv,.sm,.hook,.ey,.talk svg,.rp,.bird,.bsh,.rg.on .gd,.opts .opt,.bub,.news,.dl,.mb i.lo,.res .btn{animation:none!important}}
+.ctl .btn.play{width:100%}
+#prof .rw{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:.6rem;padding:.35rem 0}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F1E23%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2212%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2224%22%20width%3D%2212%22%20height%3D%2232%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%2244%22%20rx%3D%222%22%20fill%3D%22%23E8F0EE%22/%3E%3Cg%20fill%3D%22%23F2A33A%22%3E%3Crect%20x%3D%2226%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2231%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2241%22%20width%3D%224%22%20height%3D%224%22/%3E%3C/g%3E%3Crect%20x%3D%2228%22%20y%3D%2246%22%20width%3D%228%22%20height%3D%2210%22%20rx%3D%221%22%20fill%3D%22%230F1E23%22/%3E%3C/svg%3E">
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="#home">Совет Города</a>
-<nav aria-label="Разделы"><a href="#home">Главная</a><a href="#play">Играть</a><a href="#gov">Для государства</a><a href="#data">Данные и защита</a><a href="#about">О проекте</a></nav></div></header>
+<nav aria-label="Разделы"><a href="#home">Главная</a><a href="#play">Играть</a><a href="#gov">Для государства</a><a href="#data">Мои данные</a><a href="#about">О проекте</a></nav></div></header>
 <main>
 <section data-v="home">
 <div class="hero"><div><h1>Управляйте регионами. Удержите баланс</h1>
@@ -176,7 +178,7 @@ input[type=number],input[type=text]{font:inherit;padding:.5rem;border-radius:8px
 <label>Место работы или учёбы<select id="wrk"><option value="">Выберите</option></select></label></div>
 <label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на отправку данных</span></label>
 <p class="note" id="regerr"></p><button class="btn" id="start">Перейти к карте</button></div>
-<div id="map" hidden><p class="note">Нажмите на город, чтобы увидеть описание, и ещё раз, чтобы войти. Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn alt" id="edit">Изменить мои данные</button></div></div>
+<div id="map" hidden><p class="note">Нажмите на город, чтобы увидеть описание, затем на «Играть». Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn play" id="go"><span>Играть</span></button></div></div>
 <div id="game" hidden><div class="sit" id="game-card"></div></div>
 <div id="final" class="panel" hidden></div>
 </section>
@@ -197,11 +199,12 @@ input[type=number],input[type=text]{font:inherit;padding:.5rem;border-radius:8px
 </section>
 
 <section data-v="data" hidden>
-<h2>Данные и защита</h2>
+<h2>Мои данные</h2>
+<div class="panel" id="prof-panel"><h3>Мой профиль</h3><div id="prof"></div><div class="ctl"><button class="btn alt" id="edit2">Изменить данные</button> <button class="btn alt" id="clear">Удалить мои данные в этом браузере</button></div><p class="note" id="cleared"></p></div>
+<h3>Защита данных</h3>
 <p>Опрос ненавязчивый, но не тайный: игрок не чувствует давления анкеты, а правила использования данных открыто описаны в соглашении.</p>
 <div class="grid"><div class="tc"><b>Обезличивание</b><span>Не собираем фамилии, телефоны и адреса. Возраст, пол и место учёбы или работы нужны только для групп.</span></div><div class="tc"><b>Соглашение</b><span>Перед игрой вы видите, как используются данные, и подтверждаете согласие.</span></div><div class="tc"><b>Агрегирование</b><span>Заказчик видит группы игроков, а не отдельных людей.</span></div><div class="tc"><b>Закон</b><span>Работа с данными по 152-ФЗ, хранение на серверах в России.</span></div></div>
-<h3>Что записывается</h3><p>Регион, ситуация, выбранный вариант, возрастная группа, пол, тип места работы или учёбы. Больше ничего.</p>
-<button class="btn alt" id="clear">Удалить мои данные в этом браузере</button> <span class="note" id="cleared"></span>
+<h3>Что записывается</h3><p>Регион, ситуация, выбранный вариант, имя, возраст, пол, тип места работы или учёбы. Больше ничего.</p>
 </section>
 
 <section data-v="about" hidden>
@@ -278,8 +281,8 @@ f.innerHTML='<h3>'+(lost?'Игра окончена: ':'Победа: ')+R[sel].
 $("#tomap").onclick=showMap;if(lost)$("#again").onclick=start}
 function start(){var r=R[sel];sid=Math.random().toString(36).slice(2,10);sc=[50,50,50,50];rq=r.q.slice().sort(function(){return Math.random()-.5});cur=0;picks=[];$("#map").hidden=true;$("#final").hidden=true;$("#game").hidden=false;card()}
 var picked=false;
-function info(){var el=$("#rinfo");if(!picked){el.innerHTML='<h3>Выберите город</h3><p>Нажмите на город на карте, чтобы прочитать о нём. Нажмите ещё раз, чтобы войти.</p>';return}
-var r=R[sel];el.innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><p class="note"><b>Нажмите на город ещё раз, чтобы войти.</b></p>'}
+function info(){var el=$("#rinfo");if(!picked){el.innerHTML='<h3>Выберите город</h3><p>Нажмите на город на карте, чтобы прочитать о нём, затем на «Играть».</p>';return}
+var r=R[sel];el.innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><p class="note"><b>Нажмите «Играть» или ещё раз на город, чтобы войти.</b></p>'}
 function ec(x,y,w,h,f,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(a||'')+'/>'}
 function hse(x,y,w,h,c,r){return ec(x,y,w,h,c)+'<path d="M'+(x-3)+' '+y+'l'+(w/2+3)+' -11 '+(w/2+3)+' 11z" fill="'+r+'"/>'+ec(x+w/2-2.5,y+h/2-2,5,5,"#FFE9A8")}
 function pine(x,y,z){return '<path class="pn" style="animation-delay:-'+(x%5)*.7+'s" d="M'+x+' '+(y-z*2)+'l'+z*.7+' '+z*2+'h'+(-z*1.4)+'z" fill="#2F7D4F"/>'+ec(x-1.5,y,3,4,"#6B4A2B")}
@@ -330,7 +333,9 @@ if(!(a>=14&&a<=99)){e.textContent="Укажите возраст от 14 до 99
 if(!g||!w){e.textContent="Выберите пол и место работы или учёбы.";return}
 if(!$("#agree").checked){e.textContent="Подтвердите согласие на отправку данных для статистики.";return}
 e.textContent="";P={a:band(a),ag:a,g:g,w:w,n:nm};sv("sg_p",P);showMap()};
-$("#edit").onclick=function(){try{localStorage.removeItem("sg_p")}catch(e){}P=null;enter()};
+$("#go").onclick=function(){if(!picked){$("#rinfo").innerHTML='<h3>Сначала выберите город</h3><p>Нажмите на любой город на карте, а затем на «Играть».</p>';return}start()};
+$("#edit2").onclick=function(){if(P){$("#nm").value=P.n||"";$("#age").value=P.ag||"";$("#gen").value=P.g||"";$("#wrk").value=P.w||"";$("#agree").checked=false}try{localStorage.removeItem("sg_p")}catch(e){}P=null;location.hash="#play"};
+function profile(){var p=ld("sg_p",null),b=$("#prof");if(p&&p.n){b.innerHTML=[["Имя",p.n],["Возраст",p.ag||p.a],["Пол",p.g],["Место работы или учёбы",p.w]].map(function(r){return '<div class="rw"><b>'+r[0]+'</b><div>'+String(r[1]).replace(/[<>&"]/g,"")+'</div></div>'}).join("");$("#edit2").hidden=false}else{b.innerHTML='<p>Профиль ещё не создан. Он появится после регистрации в разделе «Играть».</p>';$("#edit2").hidden=true}}
 function bar(p,l){return '<div class="sg" role="img" aria-label="'+l[0]+' '+p+'%, '+l[1]+' '+(100-p)+'%"><i class="a" style="width:'+p+'%">'+p+'%</i><i class="b" style="width:'+(100-p)+'%">'+(100-p)+'%</i></div>'}
 function pc(q,f,n0,off){var a=ld("sg_a",[]).filter(function(x){return x.q===q.id&&(!f||f(x))}),la=a.filter(function(x){return x.o===0}).length,sd=Math.max(10,Math.min(90,30+hs(q.id)%40+off));return[Math.round((sd/100*n0+la)/(n0+a.length)*100),a.length]}
 function dash(){$("#dash").innerHTML=AQ.map(function(q){var p=pc(q,function(x){return YG.indexOf(x.a)>=0},40,0)[0];return '<div class="rw"><b>'+R[q.r].n+' · '+q.t+'</b><div>'+bar(p,[q.o[0][0],q.o[1][0]])+'<div class="lg">'+q.o[0][0]+' / '+q.o[1][0]+'</div></div></div>'}).join("");
@@ -340,11 +345,11 @@ $("#gdash").innerHTML=L.map(function(g){var r=pc(q,function(x){return x[by]===g}
 function route(){var h=(location.hash||"#home").slice(1);if(!document.querySelector('[data-v="'+h+'"]'))h="home";
 document.querySelectorAll("[data-v]").forEach(function(s){s.hidden=s.dataset.v!==h});
 document.querySelectorAll("nav a").forEach(function(a){a.removeAttribute("aria-current");if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page")});
-if(h==="gov"){dash();gdash()}if(h==="play")enter();window.scrollTo(0,0)}
+if(h==="data"){profile();$("#cleared").textContent=""}if(h==="gov"){dash();gdash()}if(h==="play")enter();window.scrollTo(0,0)}
 $("#wrk").innerHTML+=WG.map(function(w){return '<option>'+w+'</option>'}).join("");
 $("#gq").innerHTML=AQ.map(function(q,i){return '<option value="'+i+'">'+R[q.r].n+' · '+q.t+'</option>'}).join("");
 $("#gby").onchange=$("#gq").onchange=gdash;
-$("#clear").onclick=function(){["sg_a","sg_p","sg_d"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});P=null;done=[];$("#cleared").textContent="Данные удалены."};
+$("#clear").onclick=function(){["sg_a","sg_p","sg_d"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});P=null;done=[];profile();$("#cleared").textContent="Данные удалены."};
 done=ld("sg_d",[]);
 $("#hero-art").innerHTML=sky()+'<div class="talk" style="margin-top:-2.6rem;justify-content:center">'+av(0)+av(1)+av(2)+'</div>';
 $("#topics").innerHTML=R.map(function(r){return '<div class="tc"><b>'+r.n+'</b><span>'+r.d+'</span></div>'}).join("");
