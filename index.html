@@ -176,7 +176,7 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 <div class="fl"><label>Возраст<input type="number" id="age" min="14" max="99" placeholder="От 14 лет"></label>
 <label>Пол<select id="gen"><option value="">Выберите</option><option>Мужской</option><option>Женский</option></select></label>
 <label>Место работы или учёбы<select id="wrk"><option value="">Выберите</option></select></label></div>
-<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на использование обезличенных данных</span></label>
+<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на отправку моих выборов в игре (без имени и контактов) для общей статистики</span></label>
 <p class="note" id="regerr"></p><button class="btn" id="start">Перейти к карте</button></div>
 <div id="map" hidden><p class="note">Нажмите на город, чтобы увидеть описание, и ещё раз, чтобы войти. Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn alt" id="edit">Изменить мои данные</button></div></div>
 <div id="game" hidden><div class="sit" id="game-card"></div></div>
@@ -214,7 +214,9 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 </main>
 <footer>«Совет Города» — учебный проект, группа ИТМ-24.</footer>
 <script>
-var M=5,TAX=2;
+var M=5,TAX=2,sid="";
+var SHEET_URL="https://script.google.com/macros/s/AKfycbye4fL4_swZdiKubfDnv-vfqigwyLHS_GPOvlWOiViaBhXeuR81T803APMgH6k4ZUFu/exec";
+function send(o){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(function(){})}catch(e){}}
 var R=[
 {n:"Посёлок «Зелёный Бор»",d:"Небольшое поселение: двор, школа, дороги и тарифы.",k:1.2,x:125,y:255,q:[
 {t:"Благоустройство",q:"Свободный участок у остановки пустует, а жители спорят, что там построить. Что выберем?",e:["🌳","🏬"],o:[["Парк",[-1,0,3,2],"Деревья, скамейки и площадка. Приятно всем, но денег не принесёт."],["Торговый центр",[3,1,-2,-1],"Магазины и кафе пополнят бюджет, но зелени станет меньше."]],m:"Что важнее: экология или доходы города"},
@@ -268,15 +270,15 @@ el.innerHTML='<div class="scene">'+sky(sel)+'<div class="talk" style="margin-top
 el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k,fx=q.o[k][1].map(function(v){return Math.round(v*M*r.k)});fx[0]+=TAX;
 el.querySelectorAll(".opt").forEach(function(x){x.disabled=true});b.classList.add("on");
 sc=sc.map(function(v,j){return Math.max(0,Math.min(100,v+fx[j]))});el.querySelector(".mt").outerHTML=meters(fx);
-var a=ld("sg_a",[]);a.push({q:q.id,o:k,a:P.a,g:P.g,w:P.w});sv("sg_a",a);picks.push([q,k]);
+var a=ld("sg_a",[]);a.push({q:q.id,o:k,a:P.a,g:P.g,w:P.w});sv("sg_a",a);send({type:"choice",sid:sid,region:r.n,q:q.id,topic:q.t,opt:k,optName:q.o[k][0],age:P.a,gender:P.g,work:P.w,scores:sc.join("/")});picks.push([q,k]);
 var dead=sc.some(function(v){return v<=0}),s=el.querySelector(".res");s.innerHTML='<div class="news">Вестник «'+r.n+'»: власти выбрали «'+q.o[k][0]+'» — горожане обсуждают решение. Налоги пополнили бюджет на +'+TAX+'.</div>';
 var nb=document.createElement("button");nb.className="btn";nb.textContent=dead?"Что случилось?":cur<rq.length-1?"Следующий вопрос":"Итоги региона";nb.onclick=function(){cur++;(!dead&&cur<rq.length)?card():fin(dead)};s.appendChild(nb)}})}
-function fin(lost){$("#game").hidden=true;var f=$("#final");f.hidden=false;if(!lost&&done.indexOf(sel)<0)done.push(sel);sv("sg_d",done);
+function fin(lost){send({type:"end",sid:sid,region:R[sel].n,result:lost?"loss":"win",scores:sc.join("/"),age:P.a,gender:P.g,work:P.w});$("#game").hidden=true;var f=$("#final");f.hidden=false;if(!lost&&done.indexOf(sel)<0)done.push(sel);sv("sg_d",done);
 var z=sc.map(function(v,i){return v<=0?EM[i]+' '+SC[i]:null}).filter(Boolean),low=sc.map(function(v,i){return v>0&&v<35?SC[i]:null}).filter(Boolean);
 var msg=lost?'<div class="bad"><b>Совет распущен.</b> Шкала «'+z.join(', ')+'» упала до нуля. Один перекос тянет за собой весь регион: попробуйте распределить решения ровнее.</div>':'<p>'+(low.length?'Регион удержан, но просела шкала: '+low.join(", ")+'. Так выглядит цена компромиссов.':'Регион удержан, все шкалы в безопасной зоне. Но каждое решение чем-то пожертвовало.')+'</p>';
 f.innerHTML='<h3>'+(lost?'Игра окончена: ':'Победа: ')+R[sel].n+'</h3><div class="sit">'+meters()+'</div>'+msg+'<h3>Что вы решили</h3>'+picks.map(function(p){return '<div class="rw"><b>'+p[0].t+': '+p[0].o[p[1]][0]+'</b><span>'+p[0].m+'</span></div>'}).join('')+'<p style="margin-top:1rem">'+(lost?'<button class="btn" id="again">Попробовать снова</button> ':'')+'<button class="'+(lost?'btn alt':'btn')+'" id="tomap">Вернуться на карту</button></p>';
 $("#tomap").onclick=showMap;if(lost)$("#again").onclick=start}
-function start(){var r=R[sel];sc=[50,50,50,50];rq=r.q.slice().sort(function(){return Math.random()-.5});cur=0;picks=[];$("#map").hidden=true;$("#final").hidden=true;$("#game").hidden=false;card()}
+function start(){var r=R[sel];sid=Math.random().toString(36).slice(2,10);sc=[50,50,50,50];rq=r.q.slice().sort(function(){return Math.random()-.5});cur=0;picks=[];$("#map").hidden=true;$("#final").hidden=true;$("#game").hidden=false;card()}
 var picked=false;
 function info(){var el=$("#rinfo");if(!picked){el.innerHTML='<h3>Выберите город</h3><p>Нажмите на город на карте, чтобы прочитать о нём. Нажмите ещё раз, чтобы войти.</p>';return}
 var r=R[sel];el.innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><p class="note"><b>Нажмите на город ещё раз, чтобы войти.</b></p>'}
