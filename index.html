@@ -95,18 +95,22 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 .ctl{display:flex;flex-wrap:wrap;gap:.8rem;margin:.8rem 0}
 @media(max-width:520px){.opts{grid-template-columns:1fr}}
 
-.btn.play{position:relative;overflow:hidden;isolation:isolate;text-align:center;font:700 1.35rem Unbounded,"Arial Black",sans-serif;letter-spacing:.02em;padding:1.1rem 1.6rem;border-radius:16px;color:#12303A;background:linear-gradient(110deg,#F2A33A,#FFE08A,#5FD0E4,#F2A33A,#FFE08A);background-size:300% 100%;animation:flow 4s linear infinite,glow 2.2s ease-in-out infinite;box-shadow:0 6px 0 #9a5f10,0 10px 26px #f2a33a66;transition:transform .15s}
-.btn.play::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,#ffffffcc,transparent);transform:skewX(-20deg);animation:shine 2.6s ease-in-out infinite;z-index:-1;mix-blend-mode:overlay}
-.btn.play:hover{transform:translateY(-3px) scale(1.02)}
-.btn.play:active{transform:translateY(3px);box-shadow:0 2px 0 #9a5f10,0 4px 14px #f2a33a66}
-@keyframes flow{to{background-position:-300% 0}}
-@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
-@keyframes glow{0%,100%{box-shadow:0 6px 0 #9a5f10,0 8px 22px #f2a33a55}50%{box-shadow:0 6px 0 #9a5f10,0 10px 40px #5fd0e4aa}}
+.btn.play{position:relative;overflow:hidden;isolation:isolate;text-align:center;font:700 1.35rem Unbounded,"Arial Black",sans-serif;letter-spacing:.02em;padding:1.1rem 1.6rem;border-radius:16px;color:#12303A;background:linear-gradient(180deg,#FFB84D,#F2A33A);box-shadow:0 6px 0 #9a5f10,0 8px 24px #f2a33a44;animation:glow 3.2s ease-in-out infinite;transition:transform .2s ease}
+.btn.play::after{content:"";position:absolute;top:-20%;left:-80%;width:60%;height:140%;background:linear-gradient(100deg,transparent 0%,#ffffff26 50%,transparent 100%);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;z-index:-1;pointer-events:none}
+.btn.play:hover{transform:translateY(-2px)}
+.btn.play:active{transform:translateY(3px);box-shadow:0 2px 0 #9a5f10,0 4px 14px #f2a33a44}
+@keyframes shine{0%{left:-80%}60%,100%{left:140%}}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 #9a5f10,0 8px 20px #f2a33a33}50%{box-shadow:0 6px 0 #9a5f10,0 10px 30px #f2a33a66}}
 @media(prefers-reduced-motion:reduce){.btn.play,.btn.play::after{animation:none}}
 .yt{display:inline-block;background:var(--am);color:#12303A;font-weight:600;font-size:.8rem;border-radius:99px;padding:.15rem .6rem;margin-bottom:.5rem}
 .opt small{font-weight:400;font-size:.86rem;line-height:1.35;color:#b9cdd0}
 .bub{font-size:1.05rem}
+.fxc{display:flex;gap:.5rem;justify-content:center;margin-top:.45rem;min-height:1.2rem}
+.fxc i{font-style:normal;font-size:.82rem;font-weight:600;border-radius:99px;padding:.1rem .5rem;background:#ffffff14}
+.fxc i.up{color:#8EE3A8}.fxc i.dn{color:#FF9C8F}
+.warn{background:#F2A33A22;border:1px solid #F2A33A88;border-radius:12px;padding:.6rem .9rem;margin:.8rem 0 0;font-size:.92rem}
 </style>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F1E23%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2212%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2224%22%20width%3D%2212%22%20height%3D%2232%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%2244%22%20rx%3D%222%22%20fill%3D%22%23E8F0EE%22/%3E%3Cg%20fill%3D%22%23F2A33A%22%3E%3Crect%20x%3D%2226%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2231%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2241%22%20width%3D%224%22%20height%3D%224%22/%3E%3C/g%3E%3Crect%20x%3D%2228%22%20y%3D%2246%22%20width%3D%228%22%20height%3D%2210%22%20rx%3D%221%22%20fill%3D%22%230F1E23%22/%3E%3C/svg%3E">
 </head>
 <body>
 <header><div class="bar"><a class="logo" href="#home">Совет Города</a>
@@ -168,7 +172,7 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 </main>
 <footer>«Совет Города» — учебный проект, группа ИТМ-24.</footer>
 <script>
-var M=5;
+var M=5,TAX=2;
 var R=[
 {n:"Посёлок «Зелёный Бор»",d:"Небольшое поселение: двор, школа, дороги и тарифы.",k:1.2,x:125,y:255,q:[
 {t:"Благоустройство",q:"Свободный участок у остановки пустует, а жители спорят, что там построить. Что выберем?",e:["🌳","🏬"],o:[["Парк",[-1,0,3,2],"Деревья, скамейки и площадка. Приятно всем, но денег не принесёт."],["Торговый центр",[3,1,-2,-1],"Магазины и кафе пополнят бюджет, но зелени станет меньше."]],m:"Что важнее: экология или доходы города"},
@@ -177,21 +181,21 @@ var R=[
 {t:"Дороги",q:"Единственная дорога в посёлок вся в ямах: автобусы ломаются, скорая едет еле-еле. Чем лечим?",e:["🛣️","🚧"],o:[["Новый асфальт",[-3,3,-1,1],"Надолго, но очень дорого."],["Подсыпать щебнем",[1,1,-1,-1],"Дёшево и быстро, но через год ямы вернутся."]],m:"Капитальное решение или быстрое и дешёвое"},
 {t:"Медицина",q:"Фельдшерский пункт закрывается, а до больницы 40 км. Как лечить людей?",e:["🚑","💳"],o:[["Выездная бригада",[-2,0,0,2],"Бесплатно, но врач приезжает только по графику."],["Платная клиника",[2,1,0,-3],"Врач рядом всегда, но за приём придётся платить."]],m:"Бесплатная помощь или платная, но рядом"},
 {t:"Туризм",q:"В лесу много красивых мест, и туристы уже приезжают. Как на этом заработать?",e:["🏕️","🏨"],o:[["Эко-тропы",[-1,0,3,1],"Тропы и смотровые площадки: природа цела, денег немного."],["База отдыха у озера",[3,1,-3,0],"Хороший доход, но шум и заборы у воды."]],m:"Природный туризм или коммерческий"}]},
-{n:"Речной город",d:"Средний город с рекой: транспорт, больницы и досуг.",k:1.15,x:295,y:120,q:[
+{n:"Речной город",d:"Средний город с рекой: транспорт, больницы и досуг.",k:1.3,x:295,y:120,q:[
 {t:"Транспорт",q:"Утром город стоит в пробках, а денег хватает только на одно решение. Какое?",e:["🚌","🚗"],o:[["Полосы для автобусов",[-1,2,1,1],"Автобусы едут быстро, но машинам станет теснее."],["Больше парковок",[2,1,-2,-1],"Водителям проще, но улицы заполнят машины."]],m:"Общественный транспорт или личный автомобиль"},
 {t:"Здравоохранение",q:"К врачу приходится ехать через весь город. Как организовать медицину?",e:["🏥","🏙️"],o:[["Поликлиника в каждом районе",[-3,1,0,3],"Врач рядом с домом, но оборудование попроще."],["Один большой центр",[-1,3,0,-2],"Лучшая техника, но добираться далеко."]],m:"Доступность рядом или качество в одном месте"},
 {t:"Культура и досуг",q:"У мэрии есть деньги на один объект для досуга. Что построим?",e:["🏟️","🎨"],o:[["Стадион",[-3,1,0,2],"Матчи и концерты для всего города."],["Молодёжный центр",[-2,0,0,3],"Кружки, студии и места, где можно собраться с друзьями."]],m:"Массовые события или места для молодёжи"},
 {t:"Набережная",q:"Набережная разваливается: плитка треснула, фонари не горят. Что там будет?",e:["🏞️","🏬"],o:[["Парк-променад",[-3,1,2,2],"Гулять бесплатно: скамейки, велодорожки, зелень."],["Кафе и торговые ряды",[3,0,-2,-1],"Аренда принесёт деньги, но гулять станет менее свободно."]],m:"Общественное пространство или коммерция"},
 {t:"Паводок",q:"Весной река может выйти из берегов и затопить улицы. Как защитимся?",e:["🧱","🌱"],o:[["Построить дамбу",[-3,3,-1,0],"Надёжная стена, но дорогая и вредная для реки."],["Расчистить пойму",[-2,-1,3,-1],"Природная защита, но жителям опасных домов придётся переехать."]],m:"Инженерная защита или природные решения"},
 {t:"Мост",q:"Старый мост не справляется: каждый день на нём стоят часовые пробки. Что строим рядом?",e:["🌉","🚲"],o:[["Платный мост для машин",[3,2,-1,-3],"Приносит деньги, но проезд за плату."],["Мост для пешеходов и велосипедов",[-3,1,2,1],"Бесплатно и экологично, но пробки останутся."]],m:"Автомобили или пешеходы"}]},
-{n:"Индустриальный край",d:"Заводы и порты: экология, безопасность, рабочие места.",k:1.2,x:470,y:270,q:[
+{n:"Индустриальный край",d:"Заводы и порты: экология, безопасность, рабочие места.",k:1.4,x:470,y:270,q:[
 {t:"Экология",q:"Свалки растут, запах чувствуется за километры. Что делаем с мусором?",e:["🔥","♻️"],o:[["Мусоросжигающий завод",[-1,2,-3,0],"Мусор исчезает быстро, но воздух становится грязнее."],["Раздельный сбор",[-2,0,3,1],"Чище природа, но жителям придётся сортировать отходы."]],m:"Технологичное решение или изменение привычек"},
 {t:"Безопасность",q:"Вечером на улицах страшно, особенно рядом с школами и общежитиями. Как защитить людей?",e:["📹","👮"],o:[["Больше камер",[-1,2,0,-3],"Недорого и работает круглосуточно, но за людьми наблюдают."],["Больше патрулей",[-3,0,0,2],"Живые люди рядом дают спокойствие, но это дорого."]],m:"Безопасность или приватность"},
 {t:"Рабочие места",q:"Инвестор готов вложить деньги, но выбирать нам. Что он построит?",e:["🏭","💻"],o:[["Крупный завод",[4,1,-4,1],"Много рабочих мест и налогов, но дым и шум."],["Технопарк",[-1,2,0,2],"Офисы стартапов для молодых специалистов, прибыль скромнее."]],m:"Крупное производство или малый бизнес"},
 {t:"Порт",q:"Порт хочет расшириться: больше судов — больше грузов. Жителям это не нравится. Что решаем?",e:["⚓","🌊"],o:[["Разрешить расширение",[4,2,-3,-2],"Большие деньги, но шум и грязная вода."],["Отказать и развивать набережную",[-2,0,2,2],"Тихо и красиво, но без доходов порта."]],m:"Грузы или комфорт жителей"},
 {t:"Выбросы",q:"Завод дымит выше нормы. Как заставить его очиститься?",e:["🚫","🔧"],o:[["Ввести штрафы",[3,-1,1,-3],"Деньги в бюджет, но завод может урезать зарплаты."],["Оплатить фильтры",[-3,1,3,0],"Город тратится, зато воздух станет чище."]],m:"Наказание или поддержка бизнеса"},
 {t:"Кадры",q:"Заводам не хватает специалистов, а выпускники уезжают в другие города. Что делаем?",e:["🎓","🤖"],o:[["Колледж при заводе",[-2,1,0,3],"Учат и сразу берут на работу, но нужны вложения."],["Автоматизация цехов",[3,2,0,-3],"Роботы вместо людей: прибыль выше, рабочих мест меньше."]],m:"Обучение людей или автоматизация"}]},
-{n:"Столичный округ",d:"Мегаполис: жильё, цифровые услуги, личный транспорт.",k:1.3,x:525,y:100,q:[
+{n:"Столичный округ",d:"Мегаполис: жильё, цифровые услуги, личный транспорт.",k:1.5,x:525,y:100,q:[
 {t:"Жильё",q:"Город растёт, и нужно жильё для тысяч новых жителей. Каким будет район?",e:["🏢","🏡"],o:[["Высотные кварталы",[2,2,-2,-2],"Много квартир на малой площади, но тесно и мало зелени."],["Малоэтажная застройка",[-2,0,1,2],"Уютные дворы и зелень, но жилья меньше и оно дороже."]],m:"Плотность застройки или комфорт"},
 {t:"Цифровые услуги",q:"Госуслуги можно получать по-разному. Как будет удобнее всем?",e:["📱","🏛️"],o:[["Всё онлайн",[2,3,0,-2],"Без очередей, но тем, кто не дружит с интернетом, будет сложно."],["Очные офисы",[-2,0,0,3],"Живой человек поможет, но придутся очереди и расходы."]],m:"Цифровизация или личный контакт"},
 {t:"Магистраль",q:"Главная магистраль забита машинами. Что с ней делать?",e:["🚴","🛣️"],o:[["Велодорожки",[-2,0,2,2],"Безопасно для велосипедистов и самокатов, но машинам теснее."],["Расширить дорогу",[-3,3,-1,0],"Машины поедут быстрее, но станет шумнее и грязнее."]],m:"Велосипед или автомобиль"},
@@ -215,13 +219,15 @@ return s+'</svg>'}
 function av(k){var S=["#12303A","#7A3B2E","#3E4A6B","#2F5D43"],T=["#C8533F","#F2A33A","#5FB3C4","#B84A36"],K=["#F1C9A5","#D9A57B","#B98560","#F4D3B8"],H=["#2b2b2b","#6b4a2b","#8a8a8a","#3a2a1d"];k=k%4;
 return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="12" y="70" width="76" height="50" rx="14" fill="'+S[k]+'"/><path d="M50 72l-9 14 9 22 9-22z" fill="#fff"/><path d="M50 86l-4 5 4 17 4-17z" fill="'+T[k]+'"/><circle cx="50" cy="42" r="26" fill="'+K[k]+'"/><path d="M24 38a26 24 0 0 1 52 0c-10-9-42-9-52 0z" fill="'+H[k]+'"/><circle cx="41" cy="46" r="3" fill="#12303A"/><circle cx="59" cy="46" r="3" fill="#12303A"/><path d="M42 58q8 6 16 0" stroke="#12303A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
 function meters(d){return '<div class="mt">'+SC.map(function(n,i){var x=d&&d[i]?'<span class="dl '+(d[i]>0?'p':'n')+'">'+(d[i]>0?'+':'−')+Math.abs(d[i])+' '+EM[i]+'</span>':'';return '<div class="mr"><span>'+EM[i]+' '+n+'</span><div class="mb"><i'+(sc[i]<25?' class="lo"':'')+' style="width:'+sc[i]+'%"></i></div><b>'+sc[i]+x+'</b></div>'}).join('')+'</div>'}
+function chips(f){return f.map(function(v,i){return Math.abs(v)>=2?'<i class="'+(v>0?'up':'dn')+'">'+EM[i]+(v>0?'▲':'▼')+'</i>':''}).join('')}
+function warn(){var w=sc.map(function(v,i){return v<30?EM[i]+' '+SC[i]:null}).filter(Boolean);return w.length?'<div class="warn">⚠ Внимание: на грани — '+w.join(', ')+'. Следующее решение лучше выбрать так, чтобы её поддержать.</div>':''}
 function card(){var q=rq[cur],el=$("#game-card"),r=R[sel];
-el.innerHTML='<div class="scene">'+sky(sel)+'<div class="talk" style="margin-top:-2.6rem">'+av(sel+cur)+'<div class="bub"><small>Советник · '+q.t+' · вопрос '+(cur+1)+' из '+rq.length+'</small>'+q.q+'</div></div></div>'+meters()+'<div class="opts">'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'"><em>'+q.e[k]+'</em>'+o[0]+'<small>'+o[2]+'</small></button>'}).join('')+'</div><div class="res"></div>';
-el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k,fx=q.o[k][1].map(function(v){return Math.round(v*M*r.k)});
+el.innerHTML='<div class="scene">'+sky(sel)+'<div class="talk" style="margin-top:-2.6rem">'+av(sel+cur)+'<div class="bub"><small>Советник · '+q.t+' · вопрос '+(cur+1)+' из '+rq.length+'</small>'+q.q+'</div></div></div>'+meters()+warn()+'<div class="opts">'+q.o.map(function(o,k){return '<button class="opt" data-k="'+k+'"><em>'+q.e[k]+'</em>'+o[0]+'<small>'+o[2]+'</small><span class="fxc">'+chips(o[1])+'</span></button>'}).join('')+'</div><div class="res"></div>';
+el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k,fx=q.o[k][1].map(function(v){return Math.round(v*M*r.k)});fx[0]+=TAX;
 el.querySelectorAll(".opt").forEach(function(x){x.disabled=true});b.classList.add("on");
 sc=sc.map(function(v,j){return Math.max(0,Math.min(100,v+fx[j]))});el.querySelector(".mt").outerHTML=meters(fx);
 var a=ld("sg_a",[]);a.push({q:q.id,o:k,a:P.a,g:P.g,w:P.w});sv("sg_a",a);picks.push([q,k]);
-var dead=sc.some(function(v){return v<=0}),s=el.querySelector(".res");s.innerHTML='<div class="news">Вестник «'+r.n+'»: власти выбрали «'+q.o[k][0]+'» — горожане обсуждают решение</div>';
+var dead=sc.some(function(v){return v<=0}),s=el.querySelector(".res");s.innerHTML='<div class="news">Вестник «'+r.n+'»: власти выбрали «'+q.o[k][0]+'» — горожане обсуждают решение. Налоги пополнили бюджет на +'+TAX+'.</div>';
 var nb=document.createElement("button");nb.className="btn";nb.textContent=dead?"Что случилось?":cur<rq.length-1?"Следующий вопрос":"Итоги региона";nb.onclick=function(){cur++;(!dead&&cur<rq.length)?card():fin(dead)};s.appendChild(nb)}})}
 function fin(lost){$("#game").hidden=true;var f=$("#final");f.hidden=false;if(!lost&&done.indexOf(sel)<0)done.push(sel);sv("sg_d",done);
 var z=sc.map(function(v,i){return v<=0?EM[i]+' '+SC[i]:null}).filter(Boolean),low=sc.map(function(v,i){return v>0&&v<35?SC[i]:null}).filter(Boolean);
