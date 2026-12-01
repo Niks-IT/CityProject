@@ -268,10 +268,10 @@ el.innerHTML='<div class="scene">'+sky(sel)+'<div class="talk" style="margin-top
 el.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){var k=+b.dataset.k,fx=q.o[k][1].map(function(v){return Math.round(v*M*r.k)});fx[0]+=TAX;
 el.querySelectorAll(".opt").forEach(function(x){x.disabled=true});b.classList.add("on");
 sc=sc.map(function(v,j){return Math.max(0,Math.min(100,v+fx[j]))});el.querySelector(".mt").outerHTML=meters(fx);
-var a=ld("sg_a",[]);a.push({q:q.id,o:k,a:P.a,g:P.g,w:P.w});sv("sg_a",a);send({type:"choice",sid:sid,region:r.n,q:q.id,topic:q.t,opt:k,optName:q.o[k][0],age:P.a,gender:P.g,work:P.w,name:P.n||"",scores:sc.join("/")});picks.push([q,k]);
+var a=ld("sg_a",[]);a.push({q:q.id,o:k,a:P.a,g:P.g,w:P.w});sv("sg_a",a);send({type:"choice",sid:sid,region:r.n,q:q.id,topic:q.t,opt:k,optName:q.o[k][0],age:P.ag||P.a,gender:P.g,work:P.w,name:P.n||"",scores:sc.join("/")});picks.push([q,k]);
 var dead=sc.some(function(v){return v<=0}),s=el.querySelector(".res");s.innerHTML='<div class="news">Вестник «'+r.n+'»: власти выбрали «'+q.o[k][0]+'» — горожане обсуждают решение. Налоги пополнили бюджет на +'+TAX+'.</div>';
 var nb=document.createElement("button");nb.className="btn";nb.textContent=dead?"Что случилось?":cur<rq.length-1?"Следующий вопрос":"Итоги региона";nb.onclick=function(){cur++;(!dead&&cur<rq.length)?card():fin(dead)};s.appendChild(nb)}})}
-function fin(lost){send({type:"end",sid:sid,region:R[sel].n,result:lost?"loss":"win",scores:sc.join("/"),age:P.a,gender:P.g,work:P.w,name:P.n||""});$("#game").hidden=true;var f=$("#final");f.hidden=false;if(!lost&&done.indexOf(sel)<0)done.push(sel);sv("sg_d",done);
+function fin(lost){send({type:"end",sid:sid,region:R[sel].n,result:lost?"loss":"win",scores:sc.join("/"),age:P.ag||P.a,gender:P.g,work:P.w,name:P.n||""});$("#game").hidden=true;var f=$("#final");f.hidden=false;if(!lost&&done.indexOf(sel)<0)done.push(sel);sv("sg_d",done);
 var z=sc.map(function(v,i){return v<=0?EM[i]+' '+SC[i]:null}).filter(Boolean),low=sc.map(function(v,i){return v>0&&v<35?SC[i]:null}).filter(Boolean);
 var msg=lost?'<div class="bad"><b>Совет распущен.</b> Шкала «'+z.join(', ')+'» упала до нуля. Один перекос тянет за собой весь регион: попробуйте распределить решения ровнее.</div>':'<p>'+(low.length?'Регион удержан, но просела шкала: '+low.join(", ")+'. Так выглядит цена компромиссов.':'Регион удержан, все шкалы в безопасной зоне. Но каждое решение чем-то пожертвовало.')+'</p>';
 f.innerHTML='<h3>'+(lost?'Игра окончена: ':'Победа: ')+R[sel].n+'</h3><div class="sit">'+meters()+'</div>'+msg+'<h3>Что вы решили</h3>'+picks.map(function(p){return '<div class="rw"><b>'+p[0].t+': '+p[0].o[p[1]][0]+'</b><span>'+p[0].m+'</span></div>'}).join('')+'<p style="margin-top:1rem">'+(lost?'<button class="btn" id="again">Попробовать снова</button> ':'')+'<button class="'+(lost?'btn alt':'btn')+'" id="tomap">Вернуться на карту</button></p>';
@@ -329,7 +329,7 @@ if(!/^[A-Za-zА-Яа-яЁё]+(-[A-Za-zА-Яа-яЁё]+)?$/.test(nm)||nm.length<2
 if(!(a>=14&&a<=99)){e.textContent="Укажите возраст от 14 до 99 лет. Игра для школьников и студентов от 14 лет.";return}
 if(!g||!w){e.textContent="Выберите пол и место работы или учёбы.";return}
 if(!$("#agree").checked){e.textContent="Подтвердите согласие на отправку данных для статистики.";return}
-e.textContent="";P={a:band(a),g:g,w:w,n:nm};sv("sg_p",P);showMap()};
+e.textContent="";P={a:band(a),ag:a,g:g,w:w,n:nm};sv("sg_p",P);showMap()};
 $("#edit").onclick=function(){try{localStorage.removeItem("sg_p")}catch(e){}P=null;enter()};
 function bar(p,l){return '<div class="sg" role="img" aria-label="'+l[0]+' '+p+'%, '+l[1]+' '+(100-p)+'%"><i class="a" style="width:'+p+'%">'+p+'%</i><i class="b" style="width:'+(100-p)+'%">'+(100-p)+'%</i></div>'}
 function pc(q,f,n0,off){var a=ld("sg_a",[]).filter(function(x){return x.q===q.id&&(!f||f(x))}),la=a.filter(function(x){return x.o===0}).length,sd=Math.max(10,Math.min(90,30+hs(q.id)%40+off));return[Math.round((sd/100*n0+la)/(n0+a.length)*100),a.length]}
