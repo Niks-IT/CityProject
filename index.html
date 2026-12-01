@@ -223,7 +223,6 @@ input[type=number],input[type=text]{font:inherit;padding:.5rem;border-radius:8px
 <footer>«Совет Города» — учебный проект, группа ИТМ-24.</footer>
 <script>
 var M=5,TAX=2,sid="";
-/* Вставьте сюда адрес веб-приложения Google Apps Script (см. инструкцию). Пока пусто, данные только в браузере. */
 var SHEET_URL="https://script.google.com/macros/s/AKfycbzrrCJ4MYRKJvRcLYKbIw7rNB8H5uKslqoxx-g-GoEeplOC2uzD5kLGidYULTU3wBqF/exec";
 function send(o){if(!SHEET_URL)return;try{fetch(SHEET_URL,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).catch(function(){})}catch(e){}}
 var R=[
