@@ -173,11 +173,11 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 <h2>Играть</h2>
 <div id="reg" class="panel" hidden><h3>Регистрация</h3>
 <p>Данные нужны, чтобы делить игроков на условные группы. Телефон и адрес не спрашиваем.</p>
-<label>Имя<input type="text" id="nm" maxlength="20" autocomplete="given-name"></label>
-<div class="fl" style="margin-top:.8rem"><label>Возраст<input type="number" id="age" min="14" max="99" placeholder="От 14 лет"></label>
+<div class="fl" style="margin-top:.8rem"><label>Имя<input type="text" id="nm" maxlength="20" autocomplete="given-name"></label>
+<label>Возраст<input type="number" id="age" min="14" max="99" placeholder="От 14 лет"></label>
 <label>Пол<select id="gen"><option value="">Выберите</option><option>Мужской</option><option>Женский</option></select></label>
 <label>Место работы или учёбы<select id="wrk"><option value="">Выберите</option></select></label></div>
-<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на отправку моих выборов в игре и имени для общей статистики</span></label>
+<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на отправку данных</span></label>
 <p class="note" id="regerr"></p><button class="btn" id="start">Перейти к карте</button></div>
 <div id="map" hidden><p class="note">Нажмите на город, чтобы увидеть описание, и ещё раз, чтобы войти. Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn alt" id="edit">Изменить мои данные</button></div></div>
 <div id="game" hidden><div class="sit" id="game-card"></div></div>
@@ -202,7 +202,7 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 <section data-v="data" hidden>
 <h2>Данные и защита</h2>
 <p>Опрос ненавязчивый, но не тайный: игрок не чувствует давления анкеты, а правила использования данных открыто описаны в соглашении.</p>
-<div class="grid"><div class="tc"><b>Обезличивание</b><span>Не собираем фамилии, телефоны и адреса: только имя, чтобы отличать тестировщиков от обычных игроков. Возраст, пол и место учёбы или работы нужны только для групп.</span></div><div class="tc"><b>Соглашение</b><span>Перед игрой вы видите, как используются данные, и подтверждаете согласие.</span></div><div class="tc"><b>Агрегирование</b><span>Заказчик видит группы игроков, а не отдельных людей.</span></div><div class="tc"><b>Закон</b><span>Работа с данными по 152-ФЗ, хранение на серверах в России.</span></div></div>
+<div class="grid"><div class="tc"><b>Обезличивание</b><span>Не собираем фамилии, телефоны и адреса. Возраст, пол и место учёбы или работы нужны только для групп.</span></div><div class="tc"><b>Соглашение</b><span>Перед игрой вы видите, как используются данные, и подтверждаете согласие.</span></div><div class="tc"><b>Агрегирование</b><span>Заказчик видит группы игроков, а не отдельных людей.</span></div><div class="tc"><b>Закон</b><span>Работа с данными по 152-ФЗ, хранение на серверах в России.</span></div></div>
 <h3>Что записывается</h3><p>Регион, ситуация, выбранный вариант, возрастная группа, пол, тип места работы или учёбы. Больше ничего.</p>
 <button class="btn alt" id="clear">Удалить мои данные в этом браузере</button> <span class="note" id="cleared"></span>
 </section>
