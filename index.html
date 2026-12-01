@@ -96,11 +96,11 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 @media(max-width:520px){.opts{grid-template-columns:1fr}}
 
 .btn.play{position:relative;overflow:hidden;isolation:isolate;text-align:center;font:700 1.35rem Unbounded,"Arial Black",sans-serif;letter-spacing:.02em;padding:1.1rem 1.6rem;border-radius:16px;color:#12303A;background:linear-gradient(180deg,#FFB84D,#F2A33A);box-shadow:0 6px 0 #9a5f10,0 8px 24px #f2a33a44;animation:glow 3.2s ease-in-out infinite;transition:transform .2s ease}
-.btn.play::after{content:"";position:absolute;top:-20%;left:-80%;width:60%;height:140%;background:linear-gradient(100deg,transparent 0%,#ffffff26 50%,transparent 100%);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;z-index:-1;pointer-events:none}
+.btn.play::after{content:"";position:absolute;top:-20%;left:-80%;width:60%;height:140%;background:linear-gradient(100deg,transparent 0%,#ffffff40 50%,transparent 100%);transform:skewX(-20deg);animation:shine 5s ease-in-out infinite;z-index:-1;pointer-events:none}
 .btn.play:hover{transform:translateY(-2px)}
 .btn.play:active{transform:translateY(3px);box-shadow:0 2px 0 #9a5f10,0 4px 14px #f2a33a44}
 @keyframes shine{0%{left:-80%}60%,100%{left:140%}}
-@keyframes glow{0%,100%{box-shadow:0 6px 0 #9a5f10,0 8px 20px #f2a33a33}50%{box-shadow:0 6px 0 #9a5f10,0 10px 30px #f2a33a66}}
+@keyframes glow{0%,100%{box-shadow:0 6px 0 #9a5f10,0 8px 22px #f2a33a44}50%{box-shadow:0 6px 0 #9a5f10,0 10px 34px #f2a33a80}}
 @media(prefers-reduced-motion:reduce){.btn.play,.btn.play::after{animation:none}}
 .yt{display:inline-block;background:var(--am);color:#12303A;font-weight:600;font-size:.8rem;border-radius:99px;padding:.15rem .6rem;margin-bottom:.5rem}
 .opt small{font-weight:400;font-size:.86rem;line-height:1.35;color:#b9cdd0}
@@ -109,6 +109,43 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 .fxc i{font-style:normal;font-size:.82rem;font-weight:600;border-radius:99px;padding:.1rem .5rem;background:#ffffff14}
 .fxc i.up{color:#8EE3A8}.fxc i.dn{color:#FF9C8F}
 .warn{background:#F2A33A22;border:1px solid #F2A33A88;border-radius:12px;padding:.6rem .9rem;margin:.8rem 0 0;font-size:.92rem}
+
+.sun{transform-box:fill-box;transform-origin:center;animation:sunp 5s ease-in-out infinite}
+.cl{animation:cloud 80s linear infinite}
+.pn{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
+.tw{animation:tw 4.5s ease-in-out infinite}
+.boat{transform-box:fill-box;transform-origin:50% 100%;animation:boat 7s ease-in-out infinite alternate}
+.wv{animation:wave 5s ease-in-out infinite}
+.sm{transform-box:fill-box;transform-origin:center;animation:smoke 4.5s ease-out infinite}
+.hook{transform-origin:270px 39px;animation:hook 3.6s ease-in-out infinite}
+.ey{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.talk svg{animation:bob 3.2s ease-in-out infinite}.talk svg:nth-child(2){animation-delay:-1s}.talk svg:nth-child(3){animation-delay:-2s}
+.fl{animation:floaty 4s ease-in-out infinite}.rg:hover .fl{animation-play-state:paused}
+.rg.on .gd{animation:ring 1.4s ease-in-out infinite}
+.opts .opt{animation:rise .5s both;transition:transform .2s,border-color .2s}.opts .opt:nth-child(2){animation-delay:.12s}
+.opts .opt:not(:disabled):hover{transform:translateY(-3px)}
+.bub{animation:pop .5s both}
+.news{animation:rise .5s both}
+.dl{display:inline-block;animation:pop .5s both}
+.mb i{transition:width .7s ease}.mb i.lo{animation:alarm 1.2s ease-in-out infinite}
+.res .btn{animation:nudge 2.4s ease-in-out infinite}
+@keyframes sunp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes cloud{from{transform:translateX(-160px)}to{transform:translateX(820px)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.3}}
+@keyframes boat{0%{transform:translate(0,0) rotate(-3deg)}100%{transform:translate(70px,-3px) rotate(3deg)}}
+@keyframes wave{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes smoke{0%{transform:translateY(8px) scale(.7);opacity:0}25%{opacity:.85}100%{transform:translateY(-22px) scale(1.3);opacity:0}}
+@keyframes hook{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes alarm{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes ring{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.sun,.cl,.pn,.tw,.boat,.wv,.sm,.hook,.ey,.talk svg,.fl,.rg.on .gd,.opts .opt,.bub,.news,.dl,.mb i.lo,.res .btn{animation:none!important}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F1E23%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2212%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2224%22%20width%3D%2212%22%20height%3D%2232%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%2244%22%20rx%3D%222%22%20fill%3D%22%23E8F0EE%22/%3E%3Cg%20fill%3D%22%23F2A33A%22%3E%3Crect%20x%3D%2226%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2231%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2241%22%20width%3D%224%22%20height%3D%224%22/%3E%3C/g%3E%3Crect%20x%3D%2228%22%20y%3D%2246%22%20width%3D%228%22%20height%3D%2210%22%20rx%3D%221%22%20fill%3D%22%230F1E23%22/%3E%3C/svg%3E">
 </head>
@@ -213,11 +250,11 @@ function hs(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%9973;
 function band(a){return a<16?AG[0]:a<18?AG[1]:a<20?AG[2]:a<23?AG[3]:a<25?AG[4]:AG[5]}
 var YG=[AG[0],AG[1],AG[2],AG[3],AG[4]];
 var B=[[10,50,70],[70,40,100],[120,60,60],[190,45,90],[245,55,120],[310,40,75],[360,60,95],[430,45,65],[485,55,105],[550,60,80]];
-function sky0(adv){var s='<svg viewBox="0 0 640 150" role="img" aria-label="Городской пейзаж"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C873"/><stop offset="1" stop-color="#E9F1EE"/></linearGradient></defs><rect width="640" height="150" fill="url(#g)"/><circle cx="560" cy="38" r="24" fill="#FFF3C9"/>';
-B.forEach(function(b,i){s+='<rect x="'+b[0]+'" y="'+(150-b[2])+'" width="'+b[1]+'" height="'+b[2]+'" fill="'+(i%2?"#1B6A7A":"#12303A")+'"/>';for(var y=150-b[2]+10;y<135;y+=22)s+='<rect x="'+(b[0]+8)+'" y="'+y+'" width="8" height="10" fill="#F2A33A"/><rect x="'+(b[0]+b[1]-16)+'" y="'+y+'" width="8" height="10" fill="#F2A33A"/>'});
+function sky0(adv){var s='<svg viewBox="0 0 640 150" role="img" aria-label="Городской пейзаж"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7C873"/><stop offset="1" stop-color="#E9F1EE"/></linearGradient></defs><rect width="640" height="150" fill="url(#g)"/>'+clouds(0)+'<circle class="sun" cx="560" cy="38" r="24" fill="#FFF3C9"/>';
+B.forEach(function(b,i){s+='<rect x="'+b[0]+'" y="'+(150-b[2])+'" width="'+b[1]+'" height="'+b[2]+'" fill="'+(i%2?"#1B6A7A":"#12303A")+'"/>';for(var y=150-b[2]+10;y<135;y+=22)s+='<rect x="'+(b[0]+8)+'" y="'+y+'" width="8" height="10" fill="#F2A33A" class="tw" style="animation-delay:-'+((i+y)%6)+'s"/><rect x="'+(b[0]+b[1]-16)+'" y="'+y+'" width="8" height="10" fill="#F2A33A" class="tw" style="animation-delay:-'+((i+y)%6)+'s"/>'});
 return s+'</svg>'}
 function av(k){var S=["#12303A","#7A3B2E","#3E4A6B","#2F5D43"],T=["#C8533F","#F2A33A","#5FB3C4","#B84A36"],K=["#F1C9A5","#D9A57B","#B98560","#F4D3B8"],H=["#2b2b2b","#6b4a2b","#8a8a8a","#3a2a1d"];k=k%4;
-return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="12" y="70" width="76" height="50" rx="14" fill="'+S[k]+'"/><path d="M50 72l-9 14 9 22 9-22z" fill="#fff"/><path d="M50 86l-4 5 4 17 4-17z" fill="'+T[k]+'"/><circle cx="50" cy="42" r="26" fill="'+K[k]+'"/><path d="M24 38a26 24 0 0 1 52 0c-10-9-42-9-52 0z" fill="'+H[k]+'"/><circle cx="41" cy="46" r="3" fill="#12303A"/><circle cx="59" cy="46" r="3" fill="#12303A"/><path d="M42 58q8 6 16 0" stroke="#12303A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
+return '<svg viewBox="0 0 100 120" aria-hidden="true"><rect x="12" y="70" width="76" height="50" rx="14" fill="'+S[k]+'"/><path d="M50 72l-9 14 9 22 9-22z" fill="#fff"/><path d="M50 86l-4 5 4 17 4-17z" fill="'+T[k]+'"/><circle cx="50" cy="42" r="26" fill="'+K[k]+'"/><path d="M24 38a26 24 0 0 1 52 0c-10-9-42-9-52 0z" fill="'+H[k]+'"/><circle class="ey" cx="41" cy="46" r="3" fill="#12303A"/><circle class="ey" cx="59" cy="46" r="3" fill="#12303A"/><path d="M42 58q8 6 16 0" stroke="#12303A" stroke-width="3" fill="none" stroke-linecap="round"/></svg>'}
 function meters(d){return '<div class="mt">'+SC.map(function(n,i){var x=d&&d[i]?'<span class="dl '+(d[i]>0?'p':'n')+'">'+(d[i]>0?'+':'−')+Math.abs(d[i])+' '+EM[i]+'</span>':'';return '<div class="mr"><span>'+EM[i]+' '+n+'</span><div class="mb"><i'+(sc[i]<25?' class="lo"':'')+' style="width:'+sc[i]+'%"></i></div><b>'+sc[i]+x+'</b></div>'}).join('')+'</div>'}
 function chips(f){return f.map(function(v,i){return Math.abs(v)>=2?'<i class="'+(v>0?'up':'dn')+'">'+EM[i]+(v>0?'▲':'▼')+'</i>':''}).join('')}
 function warn(){var w=sc.map(function(v,i){return v<30?EM[i]+' '+SC[i]:null}).filter(Boolean);return w.length?'<div class="warn">⚠ Внимание: на грани — '+w.join(', ')+'. Следующее решение лучше выбрать так, чтобы её поддержать.</div>':''}
@@ -240,35 +277,38 @@ function info(){var el=$("#rinfo");if(!picked){el.innerHTML='<h3>Выберит�
 var r=R[sel];el.innerHTML='<h3>'+r.n+(done.indexOf(sel)>=0?' ✓':'')+'</h3><p>'+r.d+' Ситуаций: '+r.q.length+'.</p><p class="note"><b>Нажмите на город ещё раз, чтобы войти.</b></p>'}
 function ec(x,y,w,h,f,a){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+f+'"'+(a||'')+'/>'}
 function hse(x,y,w,h,c,r){return ec(x,y,w,h,c)+'<path d="M'+(x-3)+' '+y+'l'+(w/2+3)+' -11 '+(w/2+3)+' 11z" fill="'+r+'"/>'+ec(x+w/2-2.5,y+h/2-2,5,5,"#FFE9A8")}
-function pine(x,y,z){return '<path d="M'+x+' '+(y-z*2)+'l'+z*.7+' '+z*2+'h'+(-z*1.4)+'z" fill="#2F7D4F"/>'+ec(x-1.5,y,3,4,"#6B4A2B")}
-function bld(x,y,w,h,c){var t=ec(x,y,w,h,c);for(var j=y+5;j<y+h-5;j+=9)for(var i=x+4;i<x+w-4;i+=8)t+=ec(i,j,4,5,"#FFE9A8");return t}
+function pine(x,y,z){return '<path class="pn" style="animation-delay:-'+(x%5)*.7+'s" d="M'+x+' '+(y-z*2)+'l'+z*.7+' '+z*2+'h'+(-z*1.4)+'z" fill="#2F7D4F"/>'+ec(x-1.5,y,3,4,"#6B4A2B")}
+function bld(x,y,w,h,c){var t=ec(x,y,w,h,c);for(var j=y+5;j<y+h-5;j+=9)for(var i=x+4;i<x+w-4;i+=8)t+=ec(i,j,4,5,"#FFE9A8",(i+j)%3==0?' class="tw" style="animation-delay:-'+((i*j)%7)+'s"':'');return t}
 var CITY=[function(){return pine(14,64,8)+pine(26,70,10)+pine(100,64,9)+pine(110,70,8)+hse(38,50,20,16,"#F1E3C4","#B84A36")+hse(66,46,24,20,"#E9D5A8","#9E3F2E")+'<circle cx="62" cy="64" r="6" fill="#4C9B64"/>'},
 function(){return bld(18,36,18,32,"#5B7C99")+bld(40,26,20,42,"#1B6A7A")+bld(64,38,18,30,"#7FA3B8")+hse(88,52,18,14,"#F1E3C4","#B84A36")+'<path d="M10 64Q34 57 60 66T110 63Q108 77 60 80Q12 77 10 64z" fill="#6FB6CC"/><path d="M46 67Q60 54 74 67" stroke="#12303A" stroke-width="3" fill="none"/>'},
-function(){return ec(16,40,52,28,"#8C5A4B")+'<path d="M16 40l11-10v10l11-10v10l11-10v10l11-10v10z" fill="#7A4A3C"/>'+ec(72,22,8,46,"#4A4A4A")+ec(86,30,7,38,"#5A5A5A")+'<circle cx="77" cy="15" r="6" fill="#ddd"/><circle cx="85" cy="8" r="5" fill="#eee"/><circle cx="90" cy="22" r="5" fill="#ddd"/>'+ec(98,48,14,20,"#C8533F")+ec(24,50,6,6,"#FFE9A8")+ec(40,50,6,6,"#FFE9A8")+ec(54,50,6,6,"#FFE9A8")},
+function(){return ec(16,40,52,28,"#8C5A4B")+'<path d="M16 40l11-10v10l11-10v10l11-10v10l11-10v10z" fill="#7A4A3C"/>'+ec(72,22,8,46,"#4A4A4A")+ec(86,30,7,38,"#5A5A5A")+'<circle class="sm" style="animation-delay:-1s" cx="77" cy="15" r="6" fill="#ddd"/><circle class="sm" style="animation-delay:-1s" cx="85" cy="8" r="5" fill="#eee"/><circle class="sm" style="animation-delay:-2s" cx="90" cy="22" r="5" fill="#ddd"/>'+ec(98,48,14,20,"#C8533F")+ec(24,50,6,6,"#FFE9A8")+ec(40,50,6,6,"#FFE9A8")+ec(54,50,6,6,"#FFE9A8")},
 function(){return bld(12,44,18,26,"#5B7C99")+bld(34,22,22,48,"#3E5C7A")+bld(60,34,18,36,"#7FA3B8")+bld(82,28,22,42,"#4A6A88")+ec(44,8,2,14,"#12303A")+'<path d="M40 22l5-14 5 14z" fill="#12303A"/>'}],
 GR=["#8CC08A","#9FCDB8","#CDBBA0","#B7C4D1"];
 function showMap(){picked=false;["#reg","#game","#final"].forEach(function(s){$(s).hidden=true});$("#map").hidden=false;
 var s='<svg viewBox="0 0 640 400" role="group" aria-label="Карта регионов"><rect width="640" height="400" fill="#CFE8B8"/><path d="M0 300L190 322 230 400H0z" fill="#BFDDA6"/><path d="M380 0L640 0 640 150 520 190z" fill="#BFDDA6"/><path d="M250 190L400 170 420 250 270 270z" fill="#D8EBC2"/><path d="M0 60L120 20 150 110 20 150z" fill="#D8EBC2"/><ellipse cx="80" cy="60" rx="58" ry="26" fill="#9CC9D6"/><ellipse cx="580" cy="350" rx="50" ry="22" fill="#9CC9D6"/><ellipse cx="330" cy="370" rx="130" ry="30" fill="#BFDDA6"/>';
 for(var i=0;i<30;i++)s+='<circle cx="'+((i*97+40)%640)+'" cy="'+((i*53+30)%400)+'" r="'+(5+i%3*2)+'" fill="#7FB57A" opacity=".7"/>';
-R.forEach(function(r,i){s+='<g class="rg" tabindex="0" role="button" aria-label="'+r.n+(done.indexOf(i)>=0?', пройден':'')+'" data-i="'+i+'"><rect x="'+(r.x-64)+'" y="'+(r.y-42)+'" width="128" height="112" fill="transparent"/><g transform="translate('+(r.x-60)+' '+(r.y-50)+')"><g class="cs"><ellipse class="gd" cx="60" cy="68" rx="62" ry="17" fill="'+GR[i]+'" stroke="#fff" stroke-width="3"/>'+CITY[i]()+(done.indexOf(i)>=0?'<circle cx="108" cy="22" r="11" fill="#2F7D4F" stroke="#fff" stroke-width="3"/><text x="108" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✓</text>':'')+'</g></g><text class="rt" x="'+r.x+'" y="'+(r.y+54)+'" text-anchor="middle">'+r.n+'</text></g>'});
+s+=clouds(9);
+R.forEach(function(r,i){s+='<g class="rg" tabindex="0" role="button" aria-label="'+r.n+(done.indexOf(i)>=0?', пройден':'')+'" data-i="'+i+'"><rect x="'+(r.x-64)+'" y="'+(r.y-42)+'" width="128" height="112" fill="transparent"/><g transform="translate('+(r.x-60)+' '+(r.y-50)+')"><g class="fl" style="animation-delay:-'+(i*1.3)+'s"><g class="cs"><ellipse class="gd" cx="60" cy="68" rx="62" ry="17" fill="'+GR[i]+'" stroke="#fff" stroke-width="3"/>'+CITY[i]()+(done.indexOf(i)>=0?'<circle cx="108" cy="22" r="11" fill="#2F7D4F" stroke="#fff" stroke-width="3"/><text x="108" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✓</text>':'')+'</g></g></g><text class="rt" x="'+r.x+'" y="'+(r.y+54)+'" text-anchor="middle">'+r.n+'</text></g>'});
 $("#mapsvg").innerHTML=s+'</svg>';
 document.querySelectorAll(".rg").forEach(function(g){var pick=function(){var i=+g.dataset.i;if(picked&&sel===i){start();return}sel=i;picked=true;document.querySelectorAll(".rg").forEach(function(x){x.classList.toggle("on",x===g)});info()};g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});info()}
+function clouds(i){var o=i===3?.22:.7,y=i===9?[40,150]:[22,52],t=i===9?[110,150]:[70,95],c='';
+[0,1].forEach(function(n){c+='<g class="cl" style="animation-duration:'+t[n]+'s;animation-delay:-'+(n*37+8)+'s" opacity="'+o+'" fill="#fff"><ellipse cx="0" cy="'+y[n]+'" rx="34" ry="9"/><ellipse cx="-20" cy="'+(y[n]+4)+'" rx="22" ry="7"/><ellipse cx="22" cy="'+(y[n]+3)+'" rx="24" ry="7"/></g>'});return c}
 function sky(i){return i>=0?scn(i):sky0()}
 var SKY=[["#BFE3F2","#EAF5DC"],["#F7D9A8","#E9F1EE"],["#D9B98F","#C9C6BC"],["#4F6F8F","#F7C873"]];
-function scn(i){var s='<svg viewBox="0 0 640 150" role="img" aria-label="Пейзаж: '+R[i].n+'"><defs><linearGradient id="sk'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+SKY[i][0]+'"/><stop offset="1" stop-color="'+SKY[i][1]+'"/></linearGradient></defs>'+ec(0,0,640,150,"url(#sk"+i+")"),x,k,h;
-if(i==0){s+='<circle cx="540" cy="36" r="22" fill="#FFF3C9"/><path d="M0 100Q120 62 260 96T520 84T640 100V150H0z" fill="#A9D49A"/>';
+function scn(i){var s='<svg viewBox="0 0 640 150" role="img" aria-label="Пейзаж: '+R[i].n+'"><defs><linearGradient id="sk'+i+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+SKY[i][0]+'"/><stop offset="1" stop-color="'+SKY[i][1]+'"/></linearGradient></defs>'+ec(0,0,640,150,"url(#sk"+i+")")+clouds(i),x,k,h;
+if(i==0){s+='<circle class="sun" cx="540" cy="36" r="22" fill="#FFF3C9"/><path d="M0 100Q120 62 260 96T520 84T640 100V150H0z" fill="#A9D49A"/>';
 for(x=10;x<640;x+=38)s+=pine(x,106+x%3*3,13+x%4*2);
 s+='<path d="M0 124Q160 96 320 122T640 112V150H0z" fill="#6DB070"/>'+hse(380,100,34,24,"#F1E3C4","#B84A36")+hse(470,104,30,20,"#E9D5A8","#9E3F2E");
 for(x=20;x<640;x+=90)s+=pine(x+x%7*3,148,20)}
-else if(i==1){s+='<circle cx="560" cy="34" r="22" fill="#FFF3C9"/>';
+else if(i==1){s+='<circle class="sun" cx="560" cy="34" r="22" fill="#FFF3C9"/>';
 for(x=10,k=0;x<640;x+=52,k++){h=40+k*23%40;s+=bld(x,100-h,40,h,k%2?"#1B6A7A":"#5B7C99")}
 s+=ec(0,106,640,44,"#5DA9C4");
-for(x=0;x<640;x+=70)s+='<path d="M'+x+' '+(122+x%3*8)+'q17 -7 35 0t35 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>';
-s+=ec(0,100,640,6,"#12303A")+'<path d="M40 100Q180 40 320 100M320 100Q460 40 600 100" stroke="#12303A" stroke-width="4" fill="none"/><path d="M130 138h40l-6 8h-28z" fill="#C8533F"/><path d="M150 138V116l16 22z" fill="#fff"/>'}
-else if(i==2){s+='<circle cx="480" cy="45" r="26" fill="#F2B46A" opacity=".8"/><ellipse cx="320" cy="30" rx="260" ry="12" fill="#fff" opacity=".25"/><ellipse cx="200" cy="60" rx="180" ry="9" fill="#fff" opacity=".2"/>'+ec(0,118,640,32,"#5A5048")+ec(30,84,120,36,"#7A4A3C")+'<path d="M30 84l15-14v14l15-14v14l15-14v14l15-14v14l15-14v14z" fill="#6A3E32"/>';
+for(x=0;x<640;x+=70)s+='<path d="M'+x+' '+(122+x%3*8)+'q17 -7 35 0t35 0" class="wv" style="animation-delay:-'+(x/70%4)+'s" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>';
+s+=ec(0,100,640,6,"#12303A")+'<path d="M40 100Q180 40 320 100M320 100Q460 40 600 100" stroke="#12303A" stroke-width="4" fill="none"/><g class="boat"><path d="M130 138h40l-6 8h-28z" fill="#C8533F"/><path d="M150 138V116l16 22z" fill="#fff"/></g>'}
+else if(i==2){s+='<circle class="sun" cx="480" cy="45" r="26" fill="#F2B46A" opacity=".8"/><ellipse cx="320" cy="30" rx="260" ry="12" fill="#fff" opacity=".25"/><ellipse cx="200" cy="60" rx="180" ry="9" fill="#fff" opacity=".2"/>'+ec(0,118,640,32,"#5A5048")+ec(30,84,120,36,"#7A4A3C")+'<path d="M30 84l15-14v14l15-14v14l15-14v14l15-14v14l15-14v14z" fill="#6A3E32"/>';
 for(x=44;x<140;x+=22)s+=ec(x,98,8,8,"#FFE9A8");
-s+=ec(160,36,12,84,"#4A4A4A")+ec(182,52,10,68,"#555")+'<circle cx="166" cy="28" r="10" fill="#ddd" opacity=".85"/><circle cx="180" cy="18" r="8" fill="#eee" opacity=".85"/><circle cx="196" cy="26" r="9" fill="#ddd" opacity=".85"/><circle cx="188" cy="44" r="8" fill="#ddd" opacity=".85"/>'+ec(300,34,5,86,"#C8533F")+ec(250,34,110,5,"#C8533F")+'<path d="M270 39v34" stroke="#12303A" stroke-width="2"/>'+ec(266,73,8,6,"#12303A")+ec(400,104,34,16,"#C8533F")+ec(436,104,34,16,"#1B6A7A")+ec(418,88,34,16,"#E8962A")+ec(472,104,34,16,"#C8533F")+ec(530,74,80,46,"#8C5A4B")+ec(590,40,10,34,"#4A4A4A")+'<circle cx="595" cy="32" r="8" fill="#ddd" opacity=".85"/>'}
-else{s+='<circle cx="90" cy="100" r="28" fill="#FFD98A"/>';
+s+=ec(160,36,12,84,"#4A4A4A")+ec(182,52,10,68,"#555")+'<circle class="sm" style="animation-delay:-1s" cx="166" cy="28" r="10" fill="#ddd" opacity=".85"/><circle class="sm" style="animation-delay:-0s" cx="180" cy="18" r="8" fill="#eee" opacity=".85"/><circle class="sm" style="animation-delay:-1s" cx="196" cy="26" r="9" fill="#ddd" opacity=".85"/><circle class="sm" style="animation-delay:-3s" cx="188" cy="44" r="8" fill="#ddd" opacity=".85"/>'+ec(300,34,5,86,"#C8533F")+ec(250,34,110,5,"#C8533F")+'<g class="hook"><path d="M270 39v34" stroke="#12303A" stroke-width="2"/>'+ec(266,73,8,6,"#12303A")+'</g>'+ec(400,104,34,16,"#C8533F")+ec(436,104,34,16,"#1B6A7A")+ec(418,88,34,16,"#E8962A")+ec(472,104,34,16,"#C8533F")+ec(530,74,80,46,"#8C5A4B")+ec(590,40,10,34,"#4A4A4A")+'<circle class="sm" style="animation-delay:-0s" cx="595" cy="32" r="8" fill="#ddd" opacity=".85"/>'}
+else{s+='<circle class="sun" cx="90" cy="100" r="28" fill="#FFD98A"/>';
 for(x=0,k=0;x<640;x+=44,k++){h=50+k*37%60;s+=bld(x+2,125-h,38,h,["#2E4A63","#3E5C7A","#4A6A88"][k%3])}
 s+=ec(318,10,4,115,"#12303A")+'<circle cx="320" cy="48" r="9" fill="#12303A"/>'+ec(0,125,640,6,"#12303A")+ec(0,131,640,19,"#1D2F3D");
 for(x=10;x<640;x+=40)s+='<circle cx="'+x+'" cy="128" r="1.8" fill="#FFE9A8"/>'}
