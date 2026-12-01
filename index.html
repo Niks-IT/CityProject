@@ -111,6 +111,7 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 .warn{background:#F2A33A22;border:1px solid #F2A33A88;border-radius:12px;padding:.6rem .9rem;margin:.8rem 0 0;font-size:.92rem}
 
 .sun{transform-box:fill-box;transform-origin:center;animation:sunp 5s ease-in-out infinite}
+.cl,.bird{pointer-events:none}
 .cl{animation:cloud 80s linear infinite}
 .pn{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.6s ease-in-out infinite}
 .tw{animation:tw 4.5s ease-in-out infinite}
@@ -120,7 +121,6 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 .hook{transform-origin:270px 39px;animation:hook 3.6s ease-in-out infinite}
 .ey{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
 .talk svg{animation:bob 3.2s ease-in-out infinite}.talk svg:nth-child(2){animation-delay:-1s}.talk svg:nth-child(3){animation-delay:-2s}
-.fl{animation:floaty 4s ease-in-out infinite}.rg:hover .fl{animation-play-state:paused}
 .rg.on .gd{animation:ring 1.4s ease-in-out infinite}
 .opts .opt{animation:rise .5s both;transition:transform .2s,border-color .2s}.opts .opt:nth-child(2){animation-delay:.12s}
 .opts .opt:not(:disabled):hover{transform:translateY(-3px)}
@@ -129,6 +129,12 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 .dl{display:inline-block;animation:pop .5s both}
 .mb i{transition:width .7s ease}.mb i.lo{animation:alarm 1.2s ease-in-out infinite}
 .res .btn{animation:nudge 2.4s ease-in-out infinite}
+.rp{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:rip 4s ease-out infinite}
+.bird{animation:bird 26s linear infinite}
+.bsh{transform-box:fill-box;transform-origin:center;animation:bsh 5s ease-in-out infinite}
+@keyframes rip{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.15);opacity:0}}
+@keyframes bird{0%{transform:translate(-60px,0)}50%{transform:translate(320px,-14px)}100%{transform:translate(720px,6px)}}
+@keyframes bsh{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
 @keyframes sunp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @keyframes cloud{from{transform:translateX(-160px)}to{transform:translateX(820px)}}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
@@ -139,13 +145,12 @@ input[type=number]{font:inherit;padding:.5rem;border-radius:8px;border:1px solid
 @keyframes hook{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 @keyframes alarm{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes ring{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
-@media(prefers-reduced-motion:reduce){.sun,.cl,.pn,.tw,.boat,.wv,.sm,.hook,.ey,.talk svg,.fl,.rg.on .gd,.opts .opt,.bub,.news,.dl,.mb i.lo,.res .btn{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.sun,.cl,.pn,.tw,.boat,.wv,.sm,.hook,.ey,.talk svg,.rp,.bird,.bsh,.rg.on .gd,.opts .opt,.bub,.news,.dl,.mb i.lo,.res .btn{animation:none!important}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F1E23%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2212%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2224%22%20width%3D%2212%22%20height%3D%2232%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%2244%22%20rx%3D%222%22%20fill%3D%22%23E8F0EE%22/%3E%3Cg%20fill%3D%22%23F2A33A%22%3E%3Crect%20x%3D%2226%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2231%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2241%22%20width%3D%224%22%20height%3D%224%22/%3E%3C/g%3E%3Crect%20x%3D%2228%22%20y%3D%2246%22%20width%3D%228%22%20height%3D%2210%22%20rx%3D%221%22%20fill%3D%22%230F1E23%22/%3E%3C/svg%3E">
 </head>
@@ -286,12 +291,16 @@ function(){return bld(12,44,18,26,"#5B7C99")+bld(34,22,22,48,"#3E5C7A")+bld(60,3
 GR=["#8CC08A","#9FCDB8","#CDBBA0","#B7C4D1"];
 function showMap(){picked=false;["#reg","#game","#final"].forEach(function(s){$(s).hidden=true});$("#map").hidden=false;
 var s='<svg viewBox="0 0 640 400" role="group" aria-label="Карта регионов"><rect width="640" height="400" fill="#CFE8B8"/><path d="M0 300L190 322 230 400H0z" fill="#BFDDA6"/><path d="M380 0L640 0 640 150 520 190z" fill="#BFDDA6"/><path d="M250 190L400 170 420 250 270 270z" fill="#D8EBC2"/><path d="M0 60L120 20 150 110 20 150z" fill="#D8EBC2"/><ellipse cx="80" cy="60" rx="58" ry="26" fill="#9CC9D6"/><ellipse cx="580" cy="350" rx="50" ry="22" fill="#9CC9D6"/><ellipse cx="330" cy="370" rx="130" ry="30" fill="#BFDDA6"/>';
-for(var i=0;i<30;i++)s+='<circle cx="'+((i*97+40)%640)+'" cy="'+((i*53+30)%400)+'" r="'+(5+i%3*2)+'" fill="#7FB57A" opacity=".7"/>';
-s+=clouds(9);
-R.forEach(function(r,i){s+='<g class="rg" tabindex="0" role="button" aria-label="'+r.n+(done.indexOf(i)>=0?', пройден':'')+'" data-i="'+i+'"><rect x="'+(r.x-64)+'" y="'+(r.y-42)+'" width="128" height="112" fill="transparent"/><g transform="translate('+(r.x-60)+' '+(r.y-50)+')"><g class="fl" style="animation-delay:-'+(i*1.3)+'s"><g class="cs"><ellipse class="gd" cx="60" cy="68" rx="62" ry="17" fill="'+GR[i]+'" stroke="#fff" stroke-width="3"/>'+CITY[i]()+(done.indexOf(i)>=0?'<circle cx="108" cy="22" r="11" fill="#2F7D4F" stroke="#fff" stroke-width="3"/><text x="108" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✓</text>':'')+'</g></g></g><text class="rt" x="'+r.x+'" y="'+(r.y+54)+'" text-anchor="middle">'+r.n+'</text></g>'});
-$("#mapsvg").innerHTML=s+'</svg>';
+for(var i=0;i<30;i++)s+='<circle cx="'+((i*97+40)%640)+'" cy="'+((i*53+30)%400)+'" r="'+(5+i%3*2)+'" fill="#7FB57A" opacity=".7" class="bsh" style="animation-delay:-'+(i%5)+'s"/>';
+s+=mapLife();
+R.forEach(function(r,i){s+='<g class="rg" tabindex="0" role="button" aria-label="'+r.n+(done.indexOf(i)>=0?', пройден':'')+'" data-i="'+i+'"><rect x="'+(r.x-64)+'" y="'+(r.y-42)+'" width="128" height="112" fill="transparent"/><g transform="translate('+(r.x-60)+' '+(r.y-50)+')"><g class="cs"><ellipse class="gd" cx="60" cy="68" rx="62" ry="17" fill="'+GR[i]+'" stroke="#fff" stroke-width="3"/>'+CITY[i]()+(done.indexOf(i)>=0?'<circle cx="108" cy="22" r="11" fill="#2F7D4F" stroke="#fff" stroke-width="3"/><text x="108" y="27" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✓</text>':'')+'</g></g><text class="rt" x="'+r.x+'" y="'+(r.y+54)+'" text-anchor="middle">'+r.n+'</text></g>'});
+$("#mapsvg").innerHTML=s+mapSky()+'</svg>';
 document.querySelectorAll(".rg").forEach(function(g){var pick=function(){var i=+g.dataset.i;if(picked&&sel===i){start();return}sel=i;picked=true;document.querySelectorAll(".rg").forEach(function(x){x.classList.toggle("on",x===g)});info()};g.onclick=pick;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();pick()}}});info()}
-function clouds(i){var o=i===3?.22:.7,y=i===9?[40,150]:[22,52],t=i===9?[110,150]:[70,95],c='';
+function mapLife(){var t='';
+[[80,60,58,26],[580,350,50,22]].forEach(function(l,n){[0,1.3,2.6].forEach(function(d){t+='<ellipse class="rp" style="animation-delay:-'+(d+n)+'s" cx="'+l[0]+'" cy="'+l[1]+'" rx="'+l[2]*.8+'" ry="'+l[3]*.8+'"/>'})});return t}
+function mapSky(){var t='<g style="pointer-events:none">'+clouds(9);
+[[70,24,0],[140,32,9],[215,28,17],[300,36,5]].forEach(function(b){t+='<path class="bird" style="animation-duration:'+b[1]+'s;animation-delay:-'+b[2]+'s" d="M0 '+b[0]+'q6 -7 12 0q6 -7 12 0" stroke="#3E6B4F" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>'});return t+'</g>'}
+function clouds(i){var o=i===3?.22:i===9?.5:.7,y=i===9?[170,310]:[22,52],t=i===9?[110,150]:[70,95],c='';
 [0,1].forEach(function(n){c+='<g class="cl" style="animation-duration:'+t[n]+'s;animation-delay:-'+(n*37+8)+'s" opacity="'+o+'" fill="#fff"><ellipse cx="0" cy="'+y[n]+'" rx="34" ry="9"/><ellipse cx="-20" cy="'+(y[n]+4)+'" rx="22" ry="7"/><ellipse cx="22" cy="'+(y[n]+3)+'" rx="24" ry="7"/></g>'});return c}
 function sky(i){return i>=0?scn(i):sky0()}
 var SKY=[["#BFE3F2","#EAF5DC"],["#F7D9A8","#E9F1EE"],["#D9B98F","#C9C6BC"],["#4F6F8F","#F7C873"]];
