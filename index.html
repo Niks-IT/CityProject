@@ -249,6 +249,8 @@ input[type=number],input[type=text]{font:inherit;padding:.5rem;border-radius:8px
 .ia.brain.go{animation:puff .6s ease-out 3,bflash 1.8s ease-in-out}@keyframes bflash{0%,100%{filter:none}50%{filter:brightness(1.35) saturate(1.3)}}
 .ia.peb.go{animation:pebhop .6s ease-out}@keyframes pebhop{0%{transform:none}35%{transform:translateY(-14px) rotate(160deg)}70%{transform:translateY(0) rotate(300deg)}85%{transform:translateY(-3px) rotate(340deg)}100%{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.ia.go .mnd,.ia.go .prl{animation:none!important}}
+.dmo .dmt2{flex-wrap:wrap;overflow:visible;justify-content:center}.dmo .dmt2::before,.dmo .dmt2::after{content:none}
+@media(max-width:759px){.dmo .dmt2{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.dmo .dmt2::before,.dmo .dmt2::after{content:'';margin:auto}}
 </style>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230F1E23%22/%3E%3Crect%20x%3D%228%22%20y%3D%2230%22%20width%3D%2212%22%20height%3D%2226%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2224%22%20width%3D%2212%22%20height%3D%2232%22%20rx%3D%222%22%20fill%3D%22%231B6B7A%22/%3E%3Crect%20x%3D%2221%22%20y%3D%2212%22%20width%3D%2222%22%20height%3D%2244%22%20rx%3D%222%22%20fill%3D%22%23E8F0EE%22/%3E%3Cg%20fill%3D%22%23F2A33A%22%3E%3Crect%20x%3D%2226%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2218%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2227%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2212%22%20y%3D%2236%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2231%22%20width%3D%224%22%20height%3D%224%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2241%22%20width%3D%224%22%20height%3D%224%22/%3E%3C/g%3E%3Crect%20x%3D%2228%22%20y%3D%2246%22%20width%3D%228%22%20height%3D%2210%22%20rx%3D%221%22%20fill%3D%22%230F1E23%22/%3E%3C/svg%3E">
 </head>
@@ -275,7 +277,8 @@ input[type=number],input[type=text]{font:inherit;padding:.5rem;border-radius:8px
 <label>Возраст<input type="number" id="age" placeholder="Ваш возраст"></label>
 <label>Пол<select id="gen"><option value="">Выберите</option><option>Мужской</option><option>Женский</option></select></label>
 <label>Место работы или учёбы<select id="wrk"><option value="">Выберите</option></select></label></div>
-<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на отправку данных<b id="pc" hidden style="display:block;margin-top:.3rem">Мне нет 14 лет, и у меня есть согласие родителей (законных представителей) на участие.</b></span></label>
+<p class="note" id="pa" hidden>Вам нет 18 лет, поэтому для участия нужно согласие родителей (законных представителей).</p>
+<label class="ck"><input type="checkbox" id="agree"><span>Я прочитал(а) правила и согласен(на) на отправку данных<b id="pc" hidden style="display:block;margin-top:.3rem">Мне нет 18 лет, и у меня есть согласие родителей (законных представителей) на участие.</b></span></label>
 <p class="note" id="regerr"></p><button class="btn" id="start">Перейти к карте</button></div>
 <div id="map" hidden><p class="note">Нажмите на город, чтобы увидеть описание, затем на «Играть». Если любая шкала упадёт до нуля, совет будет распущен.</p><div class="map" id="mapsvg"></div><div class="panel" id="rinfo" style="margin-top:.8rem"></div><div class="ctl"><button class="btn play" id="go"><span>Играть</span></button></div></div>
 <div id="game" hidden><div class="sit" id="game-card"></div></div>
@@ -425,10 +428,10 @@ var nm=$("#nm").value.trim();
 if(!/^[A-Za-zА-Яа-яЁё]+(-[A-Za-zА-Яа-яЁё]+)?$/.test(nm)||nm.length<2||nm.length>20){e.textContent="Введите только своё имя: одно слово, без фамилии, цифр и пробелов (от 2 до 20 букв).";return}
 if($("#age").value===""||!(a>=0)){e.textContent="Укажите возраст.";return}
 if(!g||!w){e.textContent="Выберите пол и место работы или учёбы.";return}
-if(!$("#agree").checked){e.textContent="Подтвердите согласие на отправку данных для статистики.";return}
+if(!$("#agree").checked){e.textContent=minor()?"Подтвердите согласие на отправку данных и наличие согласия родителей (законных представителей).":"Подтвердите согласие на отправку данных для статистики.";return}
 e.textContent="";P={a:band(a),ag:a,g:g,w:w,n:nm};sv("sg_p",P);showMap()};
 $("#go").onclick=function(){if(!picked){$("#rinfo").innerHTML='<h3>Сначала выберите город</h3><p>Нажмите на любой город на карте, а затем на «Играть».</p>';return}start()};
-$("#edit2").onclick=function(){if(P){$("#nm").value=P.n||"";$("#age").value=P.ag||"";$("#gen").value=P.g||"";$("#wrk").value=P.w||"";$("#agree").checked=false}try{localStorage.removeItem("sg_p")}catch(e){}P=null;location.hash="#play"};
+$("#edit2").onclick=function(){if(P){$("#nm").value=P.n||"";$("#age").value=P.ag||"";$("#gen").value=P.g||"";$("#wrk").value=P.w||"";$("#agree").checked=false;pcu()}try{localStorage.removeItem("sg_p")}catch(e){}P=null;location.hash="#play"};
 function profile(){var p=ld("sg_p",null),b=$("#prof");if(p&&p.n){b.innerHTML=[["Имя",p.n],["Возраст",p.ag||p.a],["Пол",p.g],["Место работы или учёбы",p.w]].map(function(r){return '<div class="pf"><span>'+r[0]+'</span><b>'+String(r[1]).replace(/[<>&"]/g,"")+'</b></div>'}).join("");$("#edit2").hidden=false}else{b.innerHTML='<p>Профиль ещё не создан. Он появится после регистрации в разделе «Играть».</p>';$("#edit2").hidden=true}}
 function bar(p,l){return '<div class="sg" role="img" aria-label="'+l[0]+' '+p+'%, '+l[1]+' '+(100-p)+'%"><i class="a" style="width:'+p+'%">'+p+'%</i><i class="b" style="width:'+(100-p)+'%">'+(100-p)+'%</i></div>'}
 function pc(q,f,n0,off){var a=ld("sg_a",[]).filter(function(x){return x.q===q.id&&(!f||f(x))}),la=a.filter(function(x){return x.o===0}).length,sd=Math.max(10,Math.min(90,30+hs(q.id)%40+off));return[Math.round((sd/100*n0+la)/(n0+a.length)*100),a.length]}
@@ -443,7 +446,7 @@ if(h==="data"){profile();$("#cleared").textContent=""}if(h==="gov"){dash();gdash
 $("#wrk").innerHTML+=WG.map(function(w){return '<option>'+w+'</option>'}).join("");
 $("#gq").innerHTML=AQ.map(function(q,i){return '<option value="'+i+'">'+R[q.r].n+' · '+q.t+'</option>'}).join("");
 $("#gby").onchange=$("#gq").onchange=gdash;
-$("#clear").onclick=function(){["sg_a","sg_p","sg_d","uw_town"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});P=null;done=[];profile();$("#cleared").textContent="Данные удалены."};
+$("#clear").onclick=function(){["sg_a","sg_p","sg_d","uw_town","uw_tower","uw_decor"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});P=null;done=[];profile();$("#cleared").textContent="Данные удалены."};
 done=ld("sg_d",[]);
 $("#hero-art").innerHTML=sky()+'<div class="talk" style="margin-top:-2.6rem;justify-content:center">'+av(0)+av(1)+av(2)+'</div>';
 $("#topics").innerHTML=R.map(function(r){return '<div class="tc"><b>'+r.n+'</b><span>'+r.d+'</span></div>'}).join("");
@@ -451,8 +454,9 @@ document.addEventListener("click",function(e){var v=e.target.closest&&e.target.c
 var N="http://www.w3.org/2000/svg";v.querySelectorAll(".ey").forEach(function(c){var x=+c.getAttribute("cx"),y=+c.getAttribute("cy"),p=document.createElementNS(N,"path");
 p.setAttribute("d","M"+(x-3.5)+" "+(y-3.5)+"l7 7M"+(x+3.5)+" "+(y-3.5)+"l-7 7");p.setAttribute("stroke","#12303A");p.setAttribute("stroke-width","2.4");p.setAttribute("stroke-linecap","round");c.parentNode.replaceChild(p,c)});
 var m=v.querySelector(".mo");if(m){m.setAttribute("d","M46 57a4 5.5 0 1 0 8 0a4 5.5 0 1 0-8 0z");m.setAttribute("fill","#12303A")}});
-function pcu(){var v=$("#age").value;$("#pc").hidden=!($("#agree").checked&&v!==""&&+v<14)}
-$("#agree").addEventListener("change",pcu);$("#age").addEventListener("input",pcu);
+function minor(){var v=$("#age").value;return v!==""&&+v>=0&&+v<18}
+function pcu(){var m=minor();$("#pc").hidden=!m;$("#pa").hidden=!m}
+var pcT;$("#age").addEventListener("input",function(){clearTimeout(pcT);pcT=setTimeout(pcu,600)});$("#age").addEventListener("change",pcu);$("#age").addEventListener("blur",pcu);
 function shk(ty){var f=ty=="w"?"#5F8DB3":ty=="t"?"#87AFC2":"#8FB5CC",ry=ty=="w"?14:12.5,
 eye=function(x,y,r){return '<g transform="translate('+x+' '+y+')"><circle r="'+r+'" fill="#fff"/><circle cx="1" r="'+r*.58+'" fill="#12303A"/><circle cx="1.8" cy="-1.1" r="'+r*.22+'" fill="#fff"/></g>'},
 ck=function(x,y){return '<circle cx="'+x+'" cy="'+y+'" r="2.6" fill="#FF9DB5" opacity=".75"/>'},
@@ -464,7 +468,7 @@ else{[[-22,-6],[-14,-2],[-6,-8],[2,-3],[10,-7],[-18,4],[-2,3],[8,2],[16,-1]].for
 return t}
 function swim(ty,y,rev,dur,dl){var sc=ty=="w"?1.5:1,hy=ty=="w"?-40:-30;
 return '<g transform="'+(rev?'translate(640 '+y+') scale(-1 1)':'translate(0 '+y+')')+'"><g class="sk" style="animation-duration:'+dur+'s;animation-delay:-'+dl+'s"><g class="swb" style="animation-delay:-'+dl%3+'s"><g class="shk"><ellipse rx="52" ry="'+26*sc+'" fill="transparent"/><g transform="scale('+sc+')"><g class="sbd">'+shk(ty)+'</g></g><g transform="translate(8 '+hy+')"><g class="hrt"><path d="M0 7C-15 -4 -9 -17 0 -9 9 -17 15 -4 0 7z" fill="#FF6B9A" stroke="#fff" stroke-width="1.5"/></g></g><g transform="translate(-14 '+(hy+8)+')"><g class="hrt" style="animation-delay:.15s"><path d="M0 5C-10 -3 -6 -12 0 -6 6 -12 10 -3 0 5z" fill="#FF8FB8"/></g></g></g></g></g></g>'}
-function wild(k){var t='',ty=[],i,r=Math.random(),c=r<.55?2:r<.85?3:4;/* 2 акулы — 55%, 3 — 30%, 4 — 15% */
+function wild(k){var t='',ty=[],i,r=Math.random(),c=r<.55?2:r<.85?3:4;
 for(i=0;i<c;i++){if(i<Math.ceil(c/2)){ty.push("h");continue}r=Math.random();ty.push(r<.5?"h":r<.8?"t":"w")}
 ty.sort(function(){return Math.random()-.5});
 ty.forEach(function(a,n){var d=a=="w"?52:26+Math.random()*16;t+=swim(a,60+n*(230/c)+Math.random()*16,Math.random()<.5,d.toFixed(1),(Math.random()*d).toFixed(1))});
@@ -472,34 +476,25 @@ ty.forEach(function(a,n){var d=a=="w"?52:26+Math.random()*16;t+=swim(a,60+n*(230
 t+='<g transform="translate(640 215) scale(-1 1)"><g class="sk" style="animation-duration:70s;animation-delay:-20s">'+sub(k,"b",'<ellipse rx="30" ry="20" fill="transparent"/><ellipse rx="19" ry="8.5" fill="#F2C94C"/><rect x="-3" y="-14" width="6" height="7" rx="2" fill="#F2C94C"/><circle cx="7" cy="-1" r="4" fill="#BFE9F5"/><circle cx="-4" cy="-1" r="3" fill="#BFE9F5"/><path d="M-19 0l-7 -5v10z" fill="#E0A82E"/>')+'</g></g>';
 for(i=0;i<16;i++)t+='<circle class="tw" cx="'+(20+i*83%610)+'" cy="'+(40+i*61%300)+'" r="1.3" fill="#fff" style="animation-delay:-'+i%5+'s"/>';
 return t}
-var gone={};/* уплывшие лодки не возвращаются, пока страница не перезагружена */
+var gone={};
 function sub(k,id,art){var key=k+id;return gone[key]?'':'<g class="sub" data-s="'+key+'"><g class="sbi">'+art+'</g></g>'}
 function seabed(){var t='<defs><linearGradient id="snd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B183"/><stop offset="1" stop-color="#6E6250"/></linearGradient></defs>';
 function at(x,y,h,z){return '<g transform="translate('+x+' '+y+')'+(z?' scale('+z+')':'')+'">'+h+'</g>'}
 function ln(d,c,w){return '<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'}
-/* песок и рябь */
 t+='<path d="M0 372q55-14 120-3t135 2q70-12 140 1t130-4q60-13 115-2v34H0z" fill="url(#snd)"/>';
 [[18,386],[128,379],[236,392],[372,380],[508,393],[566,381]].forEach(function(p){t+=ln('M'+p[0]+' '+p[1]+'q12-4 24 0t24 0','#E8D5A8',1.4)});
 for(var i=0;i<22;i++)t+='<g class="ia peb"><circle cx="'+(9+i*131%625)+'" cy="'+(380+i*7%18)+'" r="6" fill="transparent"/><ellipse cx="'+(9+i*131%625)+'" cy="'+(380+i*7%18)+'" rx="'+(2+i%3)+'" ry="'+(1.4+i%2)+'" fill="'+(i%2?"#8F8069":"#E3CFA2")+'"/></g>';
-/* водоросли */
 [[14,380,"#3E9E77",0],[28,386,"#4FBF8A",1],[78,378,"#6FD0A0",2],[570,378,"#3E9E77",3],[618,384,"#4FBF8A",1],[632,376,"#6FD0A0",4],[360,374,"#3E9E77",2]].forEach(function(w){var h=w[0]===360?.55:1;t+='<g class="pn ia wv2" style="animation-delay:-'+w[3]+'s">'+at(w[0],w[1],'<rect x="-14" y="-90" width="28" height="92" fill="transparent"/>'+ln('M0 0q-12-22 0-44t0-42',w[2],5)+ln('M0 -22q12-4 14-16M-2 -56q-12-3-13-15',w[2],3.5),h)+'</g>'});
-/* камни */
 function rock(x,y,z){return at(x,y,'<g class="ia rk"><ellipse cx="0" cy="-2" rx="30" ry="14" fill="transparent"/><circle class="prl" cx="0" cy="3" r="4.5" fill="#FFF8F2" stroke="#E8D5A8" stroke-width="1"/><path d="M-24 8q-2-18 14-20t20 6q16 0 16 14z" fill="#4C6275"/><path d="M-14 -8q8-7 17-1" stroke="#7E97A8" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 8q0-10 11-10t13 10z" fill="#3A4E61"/></g>',z)}
 t+=rock(52,380,1.15)+rock(592,382,1)+rock(404,374,.6)+rock(262,376,.5);
-/* кораллы: ветвистый, веер, трубчатые, мозговик */
 t+=at(46,370,'<g class="ia sway2"><rect x="-22" y="-44" width="44" height="46" fill="transparent"/>'+ln('M0 0v-30M0 -12l-12-12v-10M0 -20l11-11v-11M-12 -26l-8-4M11 -33l8-3','#FF7F7F',5)+'</g>');
 t+=at(604,374,'<g class="ia sway2"><path d="M0 0C-30 -8 -30 -40 0 -42 30 -40 30 -8 0 0z" fill="#B58BE0" opacity=".55"/>'+ln('M0 0V-38M0 -8l-18-20M0 -8l18-20M0 -20l-10-17M0 -20l10-17','#D2AEF5',2)+'</g>');
 [[-9,24],[0,34],[9,19]].forEach(function(c){t+=at(98,382,'<g class="ia jet"><rect x="'+(c[0]-8)+'" y="'+(-c[1])+'" width="16" height="'+c[1]+'" fill="transparent"/><rect x="'+(c[0]-4)+'" y="'+(-c[1])+'" width="8" height="'+c[1]+'" rx="4" fill="#F2A33A"/><ellipse cx="'+c[0]+'" cy="'+(2-c[1])+'" rx="2.6" ry="1.6" fill="#8A5410"/></g>')});
 t+=at(552,386,'<g class="ia jet brain"><ellipse cy="-4" rx="20" ry="14" fill="transparent"/><path d="M-17 4a17 15 0 0 1 34 0z" fill="#FF9DB5"/>'+ln('M-11 0q3-8 8-4t7-3 7 5M-6 3q4-5 8 0','#D9668A',1.8)+'</g>');
-/* сундук с сокровищами */
 t+=at(392,386,'<g class="chest"><rect x="-28" y="-34" width="56" height="42" fill="transparent"/><path d="M-19 -13l4-15h34l-1 12z" fill="#7A4A2B" stroke="#F2C94C" stroke-width="2"/><ellipse cx="0" cy="-12" rx="16" ry="6" fill="#F2C94C"/><circle cx="-7" cy="-15" r="3" fill="#FFE27A"/><circle cx="5" cy="-16" r="3" fill="#FFE27A"/><circle cx="1" cy="-13" r="2.4" fill="#7FE0E8"/><rect x="-19" y="-12" width="38" height="17" rx="2" fill="#8C5A36"/><path d="M-11 -12v17M11 -12v17" stroke="#F2C94C" stroke-width="2.5"/><rect x="-3.5" y="-9" width="7" height="8" rx="1.5" fill="#F2C94C"/><circle cx="24" cy="4" r="3" fill="#F2C94C"/><circle cx="-26" cy="6" r="2.6" fill="#F2C94C"/><path class="tw" d="M13 -29l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFF6C8"/></g>');
-/* затонувший якорь */
 t+=at(200,383,'<g class="ia anc"><g transform="rotate(-24)"><rect x="-18" y="-40" width="36" height="50" fill="transparent"/>'+ln('M0 -30V6M-9 -21H9M-17 -5Q-14 8 0 7T17 -5','#8FA6B5',4)+'<circle cx="0" cy="-35" r="5" fill="none" stroke="#8FA6B5" stroke-width="3"/></g></g><path d="M-24 10q22-9 46 0z" fill="#B49C70"/>');
-/* ракушка с жемчужиной */
 t+=at(300,389,'<g class="ia shell"><path d="M-15 0Q-17 -19 0 -19T15 0z" fill="#F4B6C8"/>'+ln('M0 -17V-2M-9 -13l5 11M9 -13l-5 11','#D9849E',1.4)+'<path d="M-15 0q15 13 30 0z" fill="#E79AB2"/><circle class="tw" cx="0" cy="0" r="4.2" fill="#FFF8F2"/><path class="spk" d="M0 -26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFF6C8"/></g>');
-/* краб бочком */
 t+=at(500,388,'<g class="crun"><g class="crab"><ellipse cy="-3" rx="26" ry="18" fill="transparent"/>'+ln('M-9 2l-8 5M-8 5l-5 6M9 2l8 5M8 5l5 6M-10 -2l-7-6M10 -2l7-6','#E8604C',2.4)+'<circle class="claw" cx="-18" cy="-10" r="4" fill="#E8604C"/><circle class="claw" cx="18" cy="-10" r="4" fill="#E8604C"/><text class="alert" y="-24" text-anchor="middle" font-size="16" font-weight="700" fill="#FFF36B" stroke="#12303A" stroke-width=".8">!</text><ellipse rx="12" ry="8" fill="#F27560"/>'+ln('M-4 -6v-5M4 -6v-5','#F27560',2)+'<circle cx="-4" cy="-12" r="2.6" fill="#fff"/><circle cx="4" cy="-12" r="2.6" fill="#fff"/><circle cx="-4" cy="-12" r="1.3" fill="#12303A"/><circle cx="4" cy="-12" r="1.3" fill="#12303A"/>'+ln('M-3 1q3 3 6 0','#12303A',1.3)+'</g></g>');
-/* морские звёзды, ракушки, галька */
 var st='0,-9 2.4,-3 8.6,-2.8 3.8,1.3 5.3,7.3 0,4 -5.3,7.3 -3.8,1.3 -8.6,-2.8 -2.4,-3';
 [[160,390,"#FF9A6B",1],[448,391,"#FFC36B",.8],[586,393,"#FF9A6B",.9]].forEach(function(p){t+=at(p[0],p[1],'<g class="ia star"><circle r="13" fill="transparent"/><polygon points="'+st+'" fill="'+p[2]+'" stroke="'+p[2]+'" stroke-width="2.5" stroke-linejoin="round"/></g>',p[3])});
 [[122,392],[342,393],[530,377]].forEach(function(p){t+=at(p[0],p[1],'<g class="ia press"><circle cy="-1" r="12" fill="transparent"/><ellipse class="mnd" cy="6" rx="10" ry="2.8" fill="#C9A96B" opacity="0"/><path d="M0 5L-8 -2Q-4 -9 0 -7Q4 -9 8 -2z" fill="#F7E3C6"/>'+ln('M0 4V-5M0 4l-5-7M0 4l5-7','#C9A77C',.9)+'</g>')});
@@ -515,7 +510,6 @@ var rg=mk("circle",{cx:pt.x,cy:pt.y,r:16,class:"bbr"});g.appendChild(rg);
 for(var i=0;i<13;i++){var an=Math.PI*2*i/13+Math.random()*.5,d=14+Math.random()*30,r=2+Math.random()*4.2,c=mk("circle",{cx:pt.x,cy:pt.y,r:r,class:"bb"});
 c.style.setProperty("--dx",(Math.cos(an)*d).toFixed(1)+"px");c.style.setProperty("--dy",(Math.sin(an)*d).toFixed(1)+"px");c.style.setProperty("--rise",(45+Math.random()*50).toFixed(0)+"px");c.style.animationDuration=(1.1+Math.random()*.9).toFixed(2)+"s";g.appendChild(c)}
 sv.appendChild(g);setTimeout(function(){g.remove()},2300)}
-/* ===== вход в озеро и выход: всплеск ===== */
 function splash(m,L){var s=document.createElement("div"),h="",i,a;s.className="spl";s.style.left=L[0]+"%";s.style.top=L[1]+"%";
 for(i=0;i<3;i++)h+='<i style="animation-delay:'+(i*.18).toFixed(2)+'s"></i>';
 for(i=0;i<8;i++){a=-Math.PI*(.1+.8*i/7);h+='<b style="--dx:'+(Math.cos(a)*34).toFixed(0)+'px;--dy:'+(Math.sin(a)*52).toFixed(0)+'px"></b>'}
@@ -523,7 +517,6 @@ s.innerHTML=h;m.appendChild(s);setTimeout(function(){s.remove()},1500)}
 function uwclose(o){if(o.classList.contains("out"))return;o.classList.remove("in");o.classList.add("out");var m=o.parentNode,L=o._L,done=0;
 function fin(){if(done)return;done=1;o.remove();if(m&&L)splash(m,L)}
 o.addEventListener("animationend",function(e){if(e.target===o)fin()});setTimeout(fin,1200)}
-/* ===== подводный городок внутри купола ===== */
 var CH=[["Плюх","#FF8A6B"],["Лила","#B79CF2"],["Бублик","#F2C94C"],["Мята","#5FC9B5"],["Кроха","#FF9DB5"]],
 HC=[["#FF8A6B","#C75A40"],["#F2A33A","#B5751C"],["#5FC9B5","#2F8D7B"],["#9B8CF2","#6558B8"],["#FF9DB5","#C96A86"]],
 IB='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-width="2"/><path d="M7 12a5 5 0 0 1 3-5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
@@ -642,9 +635,264 @@ t+='<g class="boat">'+sub(k,"a",'<ellipse cx="320" cy="148" rx="48" ry="26" fill
 for(i=0;i<14;i++)t+='<circle class="uwb" style="animation-delay:-'+(i%7)+'s;animation-duration:'+(5+i%4)+'s" cx="'+(30+i*45%600)+'" cy="'+(380-(i*37)%60)+'" r="'+(2+i%3*2)+'" fill="#fff"/>';
 o.innerHTML=t+wild(k)+'</svg>';o.addEventListener("click",function(e){var s=e.target.closest&&e.target.closest(".shk");burst(o,e);var ia=e.target.closest&&e.target.closest(".ia");if(ia){act(ia);if(ia.classList.contains("jet")){var jr=ia.getBoundingClientRect();[0,600,1200].forEach(function(d){setTimeout(function(){if(o.isConnected)burst(o,{clientX:jr.x+jr.width/2,clientY:jr.y+jr.height*.1})},d)})}}if(s)pet(s);var dm=e.target.closest&&e.target.closest(".dome");if(dm){ripple(dm,e);if(!o._dm){o._dm=1;setTimeout(function(){if(o.isConnected)dmOpen(o,dm);setTimeout(function(){o._dm=0},1000)},420)}}var a=e.target.closest&&e.target.closest(".zj,.crun,.fsh");if(a)act(a);var ch=e.target.closest&&e.target.closest(".chest"),cr=o.querySelector(".crun");if(ch&&cr&&!cr.classList.contains("go")){cr.classList.add("run");act(cr)}var b=e.target.closest&&e.target.closest(".sub");if(b){gone[b.dataset.s]=1;b.classList.add("away")}});var u=document.createElement("button");u.className="uwup";u.type="button";u.setAttribute("aria-label","Всплыть");u.innerHTML='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 15l7-7 7 7" stroke="#0B2A4A" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';u.onclick=function(e){e.stopPropagation();uwclose(o)};o.appendChild(u);var L=k?[90.6,87.5]:[12.5,15];o._L=L;o.style.setProperty("--cx",L[0]+"%");o.style.setProperty("--cy",L[1]+"%");o.classList.add("in");m.appendChild(o);splash(m,L);o.addEventListener("animationend",function(e){if(e.target===o&&o.classList.contains("in"))o.classList.remove("in")})}
 $("#mapsvg").addEventListener("click",function(e){var l=e.target.closest&&e.target.closest(".lk");if(l)uw(+l.dataset.l)});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.querySelector(".dmo");if(d){dmClose(d);return}var o=document.querySelector(".uwo");if(o)uwclose(o)}});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){var d=document.querySelector(".dmo");if(d){dmClose(d);return}var cc=document.querySelector(".dmch");if(cc){cc.remove();return}var o=document.querySelector(".uwo");if(o)uwclose(o)}});
 window.addEventListener("hashchange",function(){var d=document.querySelector(".dmo");if(d){d.remove();document.body.style.overflow=""}});
 window.addEventListener("hashchange",route);route();
+</script>
+<script>
+(function () {
+"use strict";
+var N = "http://www.w3.org/2000/svg",
+  HAIR = ["#FF7A9E", "#8A6CF5", "#2B3A67", "#F2A33A", "#3DBE8C"],
+  SKIN = ["#F7D3B5", "#F1C9A5", "#E0AE86"],
+  NF = ["Мила", "Лазурка", "Пенка", "Жемчужинка"], NM = ["Нептик", "Тритон", "Нерей", "Бублик"],
+  FL = [["Кровать", "🛏️"], ["Диванчик", "🛋️"], ["Столик", "🪑"], ["Растение", "🌿"], ["Сундучок", "💰"], ["Аквариум", "🐠"]],
+  WL = [["Рамка", "🖼️"], ["Медуза-лампа", "🪼"], ["Штурвал", "☸️"], ["Звезда", "⭐"]],
+  FX = [130, 255, 385, 510], WX = [120, 320, 520], FY = 324, WY = 120,
+  SAY = ["Спасибо, что обустроил мой дом!", "Мне здесь так нравится!", "Пузырики — моя любимая игра!", "Ой, щекотно!", "Как уютно!"];
+
+var css = ".dmch{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(5,25,50,.55);animation:pop .35s both}" +
+".dmcc{background:#0B2A4A;border:2px solid rgba(232,250,255,.35);border-radius:20px;padding:1.1rem 1.2rem;width:min(92%,430px);text-align:center;color:#fff;font:400 16px/1.4 'Golos Text',system-ui,sans-serif}" +
+".dmcc h3{margin:0 0 .7rem;font-size:1.1rem;color:#fff}" +
+".dmbig{display:block;width:100%;margin:.5rem 0;padding:.8rem 1rem;border:0;border-radius:14px;background:#E8962A;color:#12303A;font:600 1.05rem 'Golos Text',sans-serif;cursor:pointer;transition:transform .15s}" +
+".dmbig:hover{transform:translateY(-2px)}.dmbig small{display:block;font-weight:400;font-size:.85rem;opacity:.85}" +
+".dmbig.b2{background:#5FC9B5}.dmback{background:none;border:0;color:#BFE9F5;font:600 .95rem 'Golos Text',sans-serif;cursor:pointer;margin-top:.3rem;text-decoration:underline}" +
+".dmnote{min-height:1.3rem;margin:.2rem 0 0;font-size:.9rem;color:#FFE9A8}" +
+".dmt2{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:.25rem .8rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}" +
+".dmt2::-webkit-scrollbar{display:none}.dmt2::before,.dmt2::after{content:'';margin:auto}.dmt2>*{flex:0 0 auto}" +
+".wag{transform-box:fill-box;transform-origin:50% 0;animation:wag 1.6s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}" +
+".slot{cursor:pointer}.slot .ph{opacity:.9}.itm{transform-box:fill-box;transform-origin:50% 100%}.itm.wob{animation:hwob .7s ease-in-out}" +
+".rsd{cursor:pointer}" +
+"@media(prefers-reduced-motion:reduce){.wag{animation:none}.dmch{animation:none}}";
+var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+function ln(d, c, w) { return '<path d="' + d + '" stroke="' + c + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+function fArt(i, c) {
+  var a = HC[c][0], d = HC[c][1];
+  switch (i) {
+    case 0: return '<rect x="-46" y="-8" width="92" height="8" rx="3" fill="' + d + '"/><rect x="-46" y="-42" width="10" height="42" rx="3" fill="' + d + '"/><rect x="-40" y="-32" width="84" height="22" rx="8" fill="#fff"/><path d="M-12 -32h52a8 8 0 0 1 8 8v16h-60z" fill="' + a + '"/><rect x="-36" y="-40" width="24" height="12" rx="6" fill="#fff" stroke="' + d + '" stroke-width="2"/>';
+    case 1: return '<rect x="-42" y="-38" width="84" height="36" rx="12" fill="' + a + '"/><rect x="-52" y="-32" width="18" height="30" rx="8" fill="' + d + '"/><rect x="34" y="-32" width="18" height="30" rx="8" fill="' + d + '"/><rect x="-30" y="-24" width="60" height="18" rx="7" fill="#fff" opacity=".35"/><rect x="-44" y="-4" width="8" height="4" fill="' + d + '"/><rect x="36" y="-4" width="8" height="4" fill="' + d + '"/>';
+    case 2: return '<ellipse cx="0" cy="-36" rx="32" ry="7" fill="' + d + '"/><rect x="-3" y="-36" width="6" height="36" fill="' + d + '"/><ellipse cy="0" rx="20" ry="4" fill="' + d + '"/><circle cx="-8" cy="-44" r="5" fill="#fff"/><path d="M8 -42h10l-1 9h-8z" fill="' + a + '"/>';
+    case 3: return '<path d="M-15 0l3-20h24l3 20z" fill="' + d + '"/><g class="pn">' + ln("M0 -20Q-6 -44 -20 -52", "#3FBF86", 5) + ln("M0 -20Q2 -48 0 -64", "#2F9D6A", 5) + ln("M0 -20Q8 -42 22 -48", "#3FBF86", 5) + '<circle cx="0" cy="-66" r="4" fill="#FF9DB5"/></g>';
+    case 4: return '<rect x="-27" y="-22" width="54" height="22" rx="3" fill="#8C5A36"/><path d="M-27 -22q0-18 27-18t27 18z" fill="#7A4A2B"/><path d="M-12 -40v40M12 -40v40" stroke="#F2C94C" stroke-width="3"/><rect x="-4" y="-24" width="8" height="9" rx="2" fill="#F2C94C"/><rect x="-27" y="-5" width="54" height="5" fill="' + a + '"/>';
+    default: return '<rect x="-18" y="-18" width="36" height="18" rx="4" fill="' + d + '"/><circle cy="-42" r="25" fill="#BFE9F5" fill-opacity=".35" stroke="#fff" stroke-width="2.5"/><g class="fkb"><ellipse cx="-4" cy="-40" rx="9" ry="5" fill="#F2A33A"/><path d="M-12 -40l-7 -5v10z" fill="#F2A33A"/><circle cx="1" cy="-41" r="1.3" fill="#12303A"/></g><circle cx="10" cy="-52" r="2" fill="#fff" opacity=".8"/><circle cx="14" cy="-46" r="1.4" fill="#fff" opacity=".8"/>' + ln("M-20 -60Q-10 -68 2 -66", "#fff", 2);
+  }
+}
+function wArt(i, c) {
+  var a = HC[c][0], d = HC[c][1], t, k;
+  switch (i) {
+    case 0: return '<rect x="-31" y="-25" width="62" height="50" rx="5" fill="' + d + '"/><rect x="-26" y="-20" width="52" height="40" rx="3" fill="#7FD1E8"/><circle cx="10" cy="-8" r="6" fill="#FFE9A8"/><path d="M-26 20v-10q10-8 20 0t20-4t12 4v10z" fill="' + a + '"/>';
+    case 1: return ln("M0 -44V-18", d, 2) + '<circle class="tw" r="26" cy="2" fill="#FFF36B" opacity=".28"/><path d="M-17 0a17 15 0 0 1 34 0z" fill="' + a + '"/>' + ln("M-11 0v14M-4 0v18M4 0v14M11 0v18", a, 3) + '<circle cx="-5" cy="-5" r="1.6" fill="#12303A"/><circle cx="5" cy="-5" r="1.6" fill="#12303A"/>';
+    case 2: t = '<circle r="21" fill="none" stroke="' + d + '" stroke-width="5"/>'; for (k = 0; k < 8; k++) t += '<path d="M0 0L' + (Math.cos(k * Math.PI / 4) * 30).toFixed(1) + ' ' + (Math.sin(k * Math.PI / 4) * 30).toFixed(1) + '" stroke="' + d + '" stroke-width="3.4" stroke-linecap="round"/>'; return t + '<circle r="6" fill="' + a + '" stroke="' + d + '" stroke-width="2"/>';
+    default: return '<circle class="tw" r="28" fill="#FFF36B" opacity=".25"/><polygon points="0,-18 5,-6 18,-5 8,4 11,17 0,10 -11,17 -8,4 -18,-5 -5,-6" fill="' + a + '" stroke="' + d + '" stroke-width="2.4" stroke-linejoin="round"/>';
+  }
+}
+function mer(k, h, t) {
+  var hr = HAIR[h % 5], sk = SKIN[(h + k) % 3], tl = HC[t % 5][0], td = HC[t % 5][1], s = '';
+  if (k === 0) s += '<path d="M-17 -34Q-34 -4 -20 24Q-14 0 -12 -22zM17 -34Q34 -4 20 24Q14 0 12 -22z" fill="' + hr + '"/>';
+  s += '<g class="wag"><path d="M-11 12C-20 32 -12 46 -7 54C-9 62 -22 66 -30 66C-12 70 -2 64 0 58C2 64 12 70 30 66C22 66 9 62 7 54C12 46 20 32 11 12z" fill="' + tl + '"/><path d="M-8 24q8 6 16 0M-8 34q8 6 16 0M-6 44q6 5 12 0" stroke="' + td + '" stroke-width="1.6" fill="none" opacity=".65"/></g>';
+  s += '<rect x="-11" y="-12" width="22" height="28" rx="9" fill="' + sk + '"/>' + ln("M-10 -6Q-21 4 -18 16", sk, 5) + ln("M10 -6Q21 4 18 16", sk, 5);
+  if (k === 0) s += '<path d="M-10 -3a5.5 5 0 0 1 10 0z" fill="#FFB5CE"/><path d="M0 -3a5.5 5 0 0 1 10 0z" fill="#FFB5CE"/>'; else s += ln("M-5 2h10M-5 8h10", "rgba(18,48,58,.22)", 2);
+  s += '<path d="M-15 -24l-9 -4v11zM15 -24l9 -4v11z" fill="' + tl + '"/><circle cy="-24" r="15" fill="' + sk + '"/>';
+  s += k === 0 ? '<path d="M-15 -26Q-14 -42 0 -40T15 -26Q6 -34 -2 -33Q-10 -32 -15 -26z" fill="' + hr + '"/><circle cx="9" cy="-37" r="3.4" fill="#FFE9A8"/>' : '<path d="M-15 -26L-13 -42L-7 -34L-3 -46L2 -35L8 -44L10 -33L16 -38L15 -26Q0 -34 -15 -26z" fill="' + hr + '"/>';
+  return s + '<circle cx="-6" cy="-25" r="4.4" fill="#fff"/><circle cx="-5.5" cy="-25" r="2.6" fill="#12303A"/><circle cx="-4.8" cy="-26.2" r="1" fill="#fff"/><circle cx="6" cy="-25" r="4.4" fill="#fff"/><circle cx="6.5" cy="-25" r="2.6" fill="#12303A"/><circle cx="7.2" cy="-26.2" r="1" fill="#fff"/><ellipse cx="-10" cy="-19" rx="3" ry="2" fill="#FF9DB5" opacity=".85"/><ellipse cx="10" cy="-19" rx="3" ry="2" fill="#FF9DB5" opacity=".85"/>' + ln("M-3 -17q3 3 6 0", "#12303A", 1.6);
+}
+function bgDots() {
+  var i, t = '';
+  for (i = 0; i < 18; i++) t += '<circle class="tw" cx="' + (10 + i * 71 % 620) + '" cy="' + (8 + i * 43 % 380) + '" r="1.3" fill="#fff" style="animation-delay:-' + i % 5 + 's"/>';
+  return t;
+}
+
+function nm(m) { return (m.k ? NM : NF)[m.n % 4]; }
+function getD() { var D = ld("uw_decor", {}); return (D && typeof D === "object") ? D : {}; }
+function getRoom(D, rk) {
+  var r = D[rk];
+  if (!r || !Array.isArray(r.f) || r.f.length !== 4 || !Array.isArray(r.w) || r.w.length !== 3 || !Array.isArray(r.r)) r = D[rk] = { f: [null, null, null, null], w: [null, null, null], r: [] };
+  return r;
+}
+function built(T) { var S = ld(T ? "uw_tower" : "uw_town", null); return (S && Array.isArray(S.p)) ? S : null; }
+
+function chooser(o, dm, orig) {
+  if (o.querySelector(".dmch")) return;
+  var T = dm.dataset.d !== "1", ch = document.createElement("div");
+  ch.className = "dmch";
+  ch.innerHTML = '<div class="dmcc" role="dialog" aria-label="Выбор режима"><h3>Что будем делать?</h3>' +
+    '<button type="button" class="dmbig" data-m="b">🏗️ Строить<small>' + (T ? "Растить дома и этажи" : "Ставить домики для малышей") + '</small></button>' +
+    '<button type="button" class="dmbig b2" data-m="d">🛋️ Обустраивать<small>Мебель, русалки и пузырики</small></button>' +
+    '<p class="dmnote" aria-live="polite"></p><button type="button" class="dmback" data-m="x">Назад</button></div>';
+  ch.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var b = e.target.closest && e.target.closest("[data-m]"), m = b ? b.dataset.m : (e.target === ch ? "x" : "");
+    if (!m) return;
+    if (m === "x") { ch.remove(); return; }
+    if (m === "b") { ch.remove(); orig(o, dm); return; }
+    var S = built(T);
+    if (!S || !S.p.some(Boolean)) { ch.querySelector(".dmnote").textContent = "Сначала построй хотя бы один дом: выбери «Строить»."; return; }
+    ch.remove(); decorOpen(o, dm, T, S);
+  });
+  o.appendChild(ch);
+}
+
+function decorOpen(o, dm, T, S) {
+  if (document.querySelector(".dmo")) return;
+  var r = dm.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height * .65, s0 = o.querySelector("svg"), or = s0.getBoundingClientRect(), d = document.createElement("div");
+  s0.style.transformOrigin = (cx - or.x).toFixed(0) + "px " + (cy - or.y).toFixed(0) + "px"; s0.style.transition = "transform .85s ease-in"; s0.style.transform = "scale(2.8)";
+  d.className = "dmo in"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Обустройство");
+  d.style.setProperty("--cx", cx.toFixed(0) + "px"); d.style.setProperty("--cy", cy.toFixed(0) + "px"); d._s = s0;
+  d.innerHTML = '<div class="dmh"><b class="dmti">Обустройство</b><span class="dms2"><span title="Предметов в комнате">🛋️ <b id="dcI">0/7</b></span><span title="Жителей">🧜 <b id="dcR">0/3</b></span><span title="Лопнуто пузырей">' + IB + ' <b id="dcN">0</b></span></span><button type="button" class="dmx">Выйти из купола</button></div><div class="dmsc"></div><div class="dmsay" aria-live="polite"></div><div class="dmt dmt2" id="dcH"></div><div class="dmt dmt2" id="dcF"></div><div class="dmt dmt2" id="dcT"></div>';
+  document.body.appendChild(d); document.body.style.overflow = "hidden";
+  d.addEventListener("animationend", function (e) { if (e.target !== d) return; if (d.classList.contains("out")) { d.remove(); document.body.style.overflow = ""; } else d.classList.remove("in"); });
+  decorInit(d, T, S);
+}
+
+function decorInit(d, T, S) {
+  var KEY = T ? "t" : "h", TT = T ? HTT : HT, D = getD(), tl = { k: "f", i: 0, c: 0, er: 0 }, cur = -1, R, g0, say = d.querySelector(".dmsay"), sc = d.querySelector(".dmsc");
+  if (typeof D.n !== "number") D.n = 0;
+  function save() { sv("uw_decor", D); }
+  function talk(x) { say.textContent = x; say.classList.remove("on"); void say.offsetWidth; say.classList.add("on"); }
+  function plots() { var a = [], p; for (p = 0; p < 5; p++) if (S.p[p]) a.push(p); return a; }
+  function wallC() { return S.p[cur] ? S.p[cur].c : 0; }
+  function items() { return R.f.filter(Boolean).length + R.w.filter(Boolean).length; }
+  function counters() { d.querySelector("#dcI").textContent = items() + "/7"; d.querySelector("#dcR").textContent = R.r.length + "/3"; d.querySelector("#dcN").textContent = D.n; }
+
+  function slotInner(k, s, it) {
+    if (it) return '<g class="itm">' + (k === "f" ? fArt(it.i, it.c) : wArt(it.i, it.c)) + '</g>';
+    if (tl.k !== k) return '';
+    return k === "f"
+      ? '<ellipse cy="2" rx="40" ry="8" fill="none" stroke="#12303A" stroke-opacity=".55" stroke-width="2.4" stroke-dasharray="5 6" class="ph"/><g class="plus"><circle cy="-22" r="13" fill="#12303A" opacity=".35"/><path d="M0 -29v14M-7 -22h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></g>'
+      : '<rect x="-29" y="-24" width="58" height="48" rx="8" fill="none" stroke="#12303A" stroke-opacity=".55" stroke-width="2.4" stroke-dasharray="5 6" class="ph"/><g class="plus"><circle r="12" fill="#12303A" opacity=".35"/><path d="M0 -7v14M-7 0h14" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></g>';
+  }
+  function slots() {
+    var t = '';
+    WX.forEach(function (x, s) { t += '<g class="slot" data-k="w" data-s="' + s + '" transform="translate(' + x + ' ' + WY + ')"><rect x="-38" y="-32" width="76" height="64" fill="transparent"/><g class="gs">' + slotInner("w", s, R.w[s]) + '</g></g>'; });
+    FX.forEach(function (x, s) { t += '<g class="slot" data-k="f" data-s="' + s + '" transform="translate(' + x + ' ' + FY + ')"><rect x="-56" y="-100" width="112" height="112" fill="transparent"/><g class="gs">' + slotInner("f", s, R.f[s]) + '</g></g>'; });
+    return t;
+  }
+  function rslots(k, s, cls) {
+    var e = g0.querySelector('.slot[data-k="' + k + '"][data-s="' + s + '"] .gs'), it = (k === "f" ? R.f : R.w)[s];
+    e.innerHTML = slotInner(k, s, it); if (cls && it) e.firstChild.classList.add(cls);
+  }
+  function refreshAll() { R.f.forEach(function (_, s) { rslots("f", s); }); R.w.forEach(function (_, s) { rslots("w", s); }); }
+
+  function scene() {
+    var c = wallC(), a = HC[c][0], dk = HC[c][1], t, i;
+    t = '<svg class="sc" viewBox="0 0 640 400" role="group" aria-label="Комната: расставляйте мебель, знакомьтесь с жителями"><rect width="640" height="400" fill="#0B2A4A"/>' + bgDots() +
+      '<rect x="40" y="30" width="560" height="320" rx="22" fill="' + a + '"/><rect x="40" y="30" width="560" height="320" rx="22" fill="#fff" opacity=".6"/>';
+    for (i = 0; i < 22; i++) t += '<circle cx="' + (70 + i * 97 % 500) + '" cy="' + (58 + i * 53 % 220) + '" r="' + (2 + i % 3) + '" fill="' + dk + '" opacity=".14"/>';
+    t += '<path d="M230 30h50l-40 300h-60z M400 30h40l-60 300h-50z" fill="#fff" opacity=".12"/>' +
+      '<path d="M40 300h560v28a22 22 0 0 1-22 22H62a22 22 0 0 1-22-22z" fill="#E9D08F"/><rect x="40" y="296" width="560" height="7" fill="' + dk + '"/>' +
+      '<rect x="40" y="30" width="560" height="320" rx="22" fill="none" stroke="' + dk + '" stroke-width="8"/>' +
+      '<g id="rS">' + slots() + '</g><g id="rR"></g><g id="rB"></g></svg>';
+    return t;
+  }
+  function rid(i) { return g0.querySelector("#rs" + i); }
+  function resArt(m, i) {
+    return '<g class="ch rsd" id="rs' + i + '" data-i="' + i + '"><rect x="-30" y="-56" width="60" height="140" fill="transparent"/><g class="dir"><g class="fkb" style="animation-delay:-' + (i * .8).toFixed(1) + 's"><g class="sbd"><g transform="scale(1.02)">' + mer(m.k, m.h, m.t) + '</g></g></g></g><g transform="translate(20 -52)"><g class="hrt"><path d="M0 7C-15 -4 -9 -17 0 -9 9 -17 15 -4 0 7z" fill="#FF6B9A" stroke="#fff" stroke-width="1.5"/></g></g></g>';
+  }
+  function move(e, x, y, dur) { e.style.transitionDuration = dur + "s"; e.style.transform = "translate(" + x.toFixed(0) + "px," + y.toFixed(0) + "px)"; e._p = [x, y]; }
+  function lane(i) { var w = 440 / Math.max(3, R.r.length); return 100 + i * w + Math.random() * (w - 30); }
+  function tick(e) {
+    if (!d.isConnected || !e.isConnected) return;
+    move(e, lane(+e.dataset.i), 105 + Math.random() * 105, 2.6 + Math.random() * 1.6);
+    setTimeout(function () { tick(e); }, 3400 + Math.random() * 2600);
+  }
+  function mkB(x, y, big) {
+    var Bb = g0 && g0.querySelector("#rB"); if (!Bb || Bb.childNodes.length >= 10) return;
+    var r = (big ? 10 : 7) + Math.random() * 9, du = 6 + Math.random() * 4, o = document.createElementNS(N, "g");
+    o.setAttribute("class", "pbo"); o.setAttribute("transform", "translate(" + x.toFixed(0) + " " + y.toFixed(0) + ")");
+    o.innerHTML = '<g class="pb" style="animation-duration:' + du.toFixed(1) + 's"><g class="pbi"><circle r="' + r.toFixed(1) + '" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="2"/><path d="M' + (-r * .55).toFixed(1) + ' ' + (-r * .05).toFixed(1) + 'a' + (r * .6).toFixed(1) + ' ' + (r * .6).toFixed(1) + ' 0 0 1 ' + (r * .4).toFixed(1) + ' ' + (-r * .5).toFixed(1) + '" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g>';
+    Bb.appendChild(o);
+    o.firstChild.addEventListener("animationend", function (ev) { if (ev.target === ev.currentTarget) o.remove(); });
+  }
+  function popB(b) {
+    if (b.hasAttribute("data-x")) return; b.setAttribute("data-x", "1"); b.querySelector(".pbi").classList.add("pop");
+    D.n++; save(); counters(); setTimeout(function () { b.remove(); }, 400);
+  }
+  function loop() {
+    if (!d.isConnected) return;
+    if (!document.hidden) {
+      if (R.r.length && Math.random() < .7) { var e = rid(Math.floor(Math.random() * R.r.length)); if (e && e._p) mkB(e._p[0] + 8, e._p[1] - 22, 0); }
+      else mkB(60 + Math.random() * 520, 320, 1);
+    }
+    setTimeout(loop, 900 + Math.random() * 900);
+  }
+  function mid(el) { var q = el.getBoundingClientRect(); return { clientX: q.x + q.width / 2, clientY: q.y + q.height / 2 }; }
+  function fest() {
+    talk("Ура! Комната готова, и все жители счастливы!");
+    for (var j = 0; j < 14; j++) (function (j) { setTimeout(function () { if (!d.isConnected) return; var q = g0.getBoundingClientRect(); burst(d, { clientX: q.x + q.width * (.1 + Math.random() * .8), clientY: q.y + q.height * (.25 + Math.random() * .6) }); }, j * 140); })(j);
+    R.r.forEach(function (_, i) { setTimeout(function () { var e = rid(i); if (e) pet(e); }, 300 + i * 180); });
+  }
+  function full() { return items() === 7 && R.r.length === 3; }
+
+  function load(p) {
+    cur = p; R = getRoom(D, KEY + p); tl.c = S.p[p].c || 0;
+    sc.innerHTML = scene(); g0 = sc.querySelector("svg");
+    var gR = g0.querySelector("#rR"), i;
+    R.r.forEach(function (m, i) { gR.insertAdjacentHTML("beforeend", resArt(m, i)); });
+    for (i = 0; i < R.r.length; i++) { (function (i) { var e = rid(i); e.style.transitionDuration = "0s"; move(e, lane(i), 105 + Math.random() * 105, 0); setTimeout(function () { tick(e); }, 500 + i * 500); })(i); }
+    for (i = 0; i < 4; i++) mkB(60 + Math.random() * 520, 200 + Math.random() * 140, 1);
+    counters(); bar();
+  }
+  function bar() {
+    var h = '', i, f = '', t = '';
+    plots().forEach(function (p) { h += '<button type="button" class="dmb' + (p === cur ? ' on' : '') + '" data-h="' + p + '"><span>' + TT[S.p[p].t][1] + '</span>' + (T ? "Башня " : "Дом ") + (p + 1) + '</button>'; });
+    d.querySelector("#dcH").innerHTML = h;
+    FL.forEach(function (x, i) { f += '<button type="button" class="dmb' + (!tl.er && tl.k === "f" && tl.i === i ? ' on' : '') + '" data-k="f" data-i="' + i + '"><span>' + x[1] + '</span>' + x[0] + '</button>'; });
+    WL.forEach(function (x, i) { f += '<button type="button" class="dmb' + (!tl.er && tl.k === "w" && tl.i === i ? ' on' : '') + '" data-k="w" data-i="' + i + '"><span>' + x[1] + '</span>' + x[0] + '</button>'; });
+    d.querySelector("#dcF").innerHTML = f;
+    for (i = 0; i < HC.length; i++) t += '<button type="button" class="dmc' + (tl.c === i ? ' on' : '') + '" data-c="' + i + '" aria-label="Цвет ' + (i + 1) + '" style="background:' + HC[i][0] + '"></button>';
+    t += '<button type="button" class="dmb" data-m="0"><span>🧜‍♀️</span>Русалка</button><button type="button" class="dmb" data-m="1"><span>🧜‍♂️</span>Русал</button><button type="button" class="dmb' + (tl.er ? ' on' : '') + '" data-er="1"><span>🧽</span>Убрать</button>';
+    d.querySelector("#dcT").innerHTML = t;
+  }
+
+  function onScene(e) {
+    burst(d, e);
+    var T2 = e.target, rs = T2.closest && T2.closest(".rsd"), pb = T2.closest && T2.closest(".pbo"), sl = T2.closest && T2.closest(".slot");
+    if (pb) {
+      popB(pb);
+      var under = (document.elementsFromPoint(e.clientX, e.clientY) || []).filter(function (x) { return !(x.closest && x.closest(".pbo")) && x.closest && x.closest(".slot,.rsd"); })[0];
+      if (!under) return;
+      T2 = under; rs = T2.closest(".rsd"); sl = T2.closest(".slot");
+    }
+    if (rs) {
+      var i = +rs.dataset.i;
+      if (tl.er) { var el = rs; R.r.splice(i, 1); save(); talk("Житель уплыл в гости к друзьям."); load(cur); return; }
+      pet(rs); talk(nm(R.r[i]) + ": «" + SAY[Math.floor(Math.random() * SAY.length)] + "»"); return;
+    }
+    if (!sl) return;
+    var k = sl.dataset.k, s = +sl.dataset.s, arr = k === "f" ? R.f : R.w;
+    if (tl.er) { if (!arr[s]) { talk("Здесь пока пусто."); return; } arr[s] = null; save(); rslots(k, s); counters(); talk("Предмет убран."); return; }
+    if (tl.k !== k) { talk(tl.k === "f" ? "Это место на стене. Выбери предмет для стены или нажми на пол." : "Это место на полу. Выбери мебель или нажми на стену."); return; }
+    arr[s] = { i: tl.i, c: tl.c }; save(); rslots(k, s, "wob"); counters(); burst(d, mid(sl));
+    talk((k === "f" ? FL : WL)[tl.i][0] + " на месте!"); if (full()) fest();
+  }
+  function onTool(e) {
+    var b = e.target.closest && e.target.closest("button"); if (!b) return;
+    if (b.hasAttribute("data-h")) { talk((T ? "Башня " : "Дом ") + (+b.dataset.h + 1) + ": обустраиваем!"); load(+b.dataset.h); return; }
+    if (b.hasAttribute("data-k")) { tl.k = b.dataset.k; tl.i = +b.dataset.i; tl.er = 0; refreshAll(); bar(); talk("Выбрано: " + (tl.k === "f" ? FL : WL)[tl.i][0] + ". Нажми на " + (tl.k === "f" ? "пол" : "стену") + ", чтобы поставить."); return; }
+    if (b.hasAttribute("data-c")) { tl.c = +b.dataset.c; tl.er = 0; bar(); return; }
+    if (b.hasAttribute("data-er")) { tl.er = tl.er ? 0 : 1; refreshAll(); bar(); talk(tl.er ? "Нажми на предмет или жителя, чтобы убрать." : "Снова обустраиваем!"); return; }
+    if (b.hasAttribute("data-m")) {
+      if (R.r.length >= 3) { talk("В комнате уже трое жителей: больше места нет."); return; }
+      var m = { k: +b.dataset.m, h: Math.floor(Math.random() * 5), t: Math.floor(Math.random() * 5), n: Math.floor(Math.random() * 4) };
+      R.r.push(m); save(); var i = R.r.length - 1; g0.querySelector("#rR").insertAdjacentHTML("beforeend", resArt(m, i));
+      var e2 = rid(i); e2.style.transitionDuration = "0s"; move(e2, lane(i), 105 + Math.random() * 105, 0); setTimeout(function () { tick(e2); }, 400);
+      pet(e2); counters(); burst(d, mid(e2)); talk(nm(m) + " (" + (m.k ? "русал" : "русалка") + ") заселяется!");
+      if (full()) fest();
+    }
+  }
+  d.querySelector(".dmsc").addEventListener("click", onScene);
+  d.querySelectorAll(".dmt").forEach(function (r) { r.addEventListener("click", onTool); });
+  d.querySelector(".dmx").onclick = function () { dmClose(d); };
+  var first = plots()[0]; load(first);
+  talk("Выбери вещь внизу и нажми на пол или стену. Жителям можно дарить пузырики!");
+  loop();
+}
+
+var orig = window.dmOpen;
+if (typeof orig === "function") window.dmOpen = function (o, dm) { if (document.querySelector(".dmo")) return; chooser(o, dm, orig); };
+})();
+
 </script>
 </body>
 </html>
